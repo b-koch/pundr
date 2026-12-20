@@ -5,7 +5,7 @@
    ========================================================================== */
 
 :root {
-  /* Neutrale helle Basis (ruhig, freundlich, barrierearm) */
+  /* Neutrale helle Basis */
   --bg-page: #fcfafb;
   --bg-surface: #ffffff;
   --bg-tint-rose: #f7eff3;
@@ -14,22 +14,22 @@
   --border: #e7d9e0;
   --border-strong: #d4bdc9;
 
-  /* Textfarben (WCAG AA/AAA geprüft auf #fcfafb / #ffffff) */
-  --ink: #24161e;         /* ~16.6:1 auf Weiß */
-  --ink-soft: #4e3b45;    /* ~9.8:1 auf Weiß */
-  --ink-muted: #66505b;   /* ~7.2:1 auf Weiß */
+  /* Textfarben */
+  --ink: #24161e;
+  --ink-soft: #4e3b45;
+  --ink-muted: #66505b;
 
-  /* Markenakzente direkt aus Logo (cropped-logo-1.png) & Originalseite */
-  --plum-deep: #460022;   /* Original-Sidebar (#460022) — 16.36:1 auf Weiß */
-  --bordeaux: #660033;    /* Original-Hintergrund (#660033) — 13.02:1 auf Weiß */
-  --berry: #a31e65;       /* Dominantes Logo-Beerenmagenta (#a31e65) — 7.16:1 [AAA] */
-  --berry-flame: #b10a68; /* Logo-Sonnenflamme (#b10a68) — 6.75:1 [AA] */
-  --rose-soft: #ce6297;   /* Logo-Mosaikrosa (nur dekorativ / Badges) */
+  /* Markenakzente */
+  --plum-deep: #460022;
+  --bordeaux: #660033;
+  --berry: #a31e65;
+  --berry-flame: #b10a68;
+  --rose-soft: #ce6297;
 
-  /* Warmes Gold / Ocker aus Original-Überschriften (#efb30e / #dd9933) */
-  --gold-brand: #efb30e;  /* NUR dekorativ & auf dunklem #460022 Grund (8.67:1 [AAA]) */
-  --ochre-brand: #dd9933; /* NUR dekorativ (Rahmen/Linien) */
-  --gold-ink: #8a5c00;    /* WCAG-AA-Variante für Text/Icons auf hellem Grund (~5.7:1) */
+  /* Warmes Gold / Ocker */
+  --gold-brand: #efb30e;
+  --ochre-brand: #dd9933;
+  --gold-ink: #8a5c00;
   --gold-ink-dark: #744d00;
 
   /* Abstände, Radien, Schatten */
@@ -122,7 +122,7 @@ summary:focus-visible {
   margin-inline: auto;
 }
 
-/* Redaktions-Hinweis-Modus (per Klick komplett ausblendbar vor Livegang) */
+/* Hinweis-Modus (Hinweis: nur für dev) */
 .draft-banner {
   background: var(--bg-tint-gold);
   border-bottom: 1px solid #ead4a0;
@@ -454,7 +454,7 @@ h3 {
 }
 
 /* ==========================================================================
-   HERO — Heller Hintergrund + subtiles Logo-Mosaik-Farbspiel
+   HERO
    ========================================================================== */
 .hero {
   position: relative;
@@ -467,7 +467,7 @@ h3 {
   border-bottom: 1px solid var(--border);
 }
 
-/* Dezenter oberer Markenstreifen in Originalfarben */
+/* Oberer Markenstreifen */
 .hero::before {
   content: "";
   position: absolute;
@@ -702,7 +702,7 @@ h3 {
 }
 
 /* ==========================================================================
-   GRUPPENTHERAPIE FÜR ERWACHSENE (vollständig aus Flyer IMG_0629.jpg)
+   GRUPPENTHERAPIE FÜR ERWACHSENE
    ========================================================================== */
 .facts-strip {
   display: grid;
@@ -1420,7 +1420,7 @@ h3 {
 }
 
 /* ==========================================================================
-   CTA-BAND & FOOTER (Dezenter dunkler Bordeaux-Anker mit Original-Gold!)
+   CTA-BAND & FOOTER
    ========================================================================== */
 .cta-band {
   background: linear-gradient(135deg, var(--plum-deep) 0%, var(--bordeaux) 100%);
@@ -1519,7 +1519,7 @@ h3 {
   align-items: center;
 }
 
-/* Lightbox (nativ, barrierefrei, Escape schließt) */
+/* Lightbox */
 .lightbox {
   position: fixed;
   inset: 0;
@@ -1679,7 +1679,7 @@ h3 {
   line-height: 1.35;
 }
 
-/* Ausgewogene Mini-Boxen mit einheitlichen Links & sanftem Sprungziel-Highlight */
+/* Mini-Boxen mit einheitlichen Links */
 .mini-box {
   display: flex;
   flex-direction: column;
@@ -1716,7 +1716,7 @@ h3 {
   text-decoration: underline;
 }
 
-/* Dezenter aufklappbarer Bereich für Gruppenangebote & Wochenplan */
+/* Aufklappbarer Bereich für Gruppenangebote & Wochenplan */
 .groups-disclosure {
   margin-top: 1.5rem;
   background: var(--bg-page);
