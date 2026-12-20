@@ -27,7 +27,7 @@
     closeAllDropdowns();
     if (navToggle) {
       navToggle.setAttribute('aria-expanded', 'false');
-      navToggle.textContent = 'Menü ☰';
+      navToggle.textContent = '☰';
     }
   }
 
@@ -73,7 +73,7 @@
     navToggle.addEventListener('click', () => {
       const open = mainNav.classList.toggle('is-open');
       navToggle.setAttribute('aria-expanded', String(open));
-      navToggle.textContent = open ? 'Menü schließen ✕' : 'Menü ☰';
+      navToggle.textContent = open ? '✕' : '☰';
       if (!open) closeAllDropdowns();
     });
     mainNav.querySelectorAll('a').forEach(link => {
@@ -160,9 +160,88 @@
 
   const groupCards = Array.from(document.querySelectorAll('[data-group-card]'));
   const scheduleRows = Array.from(document.querySelectorAll('[data-schedule-row]'));
+  const scheduleWrap = document.querySelector('.schedule-wrap');
+  const scheduleDays = document.querySelector('[data-schedule-days]');
   const emptyCards = document.querySelector('[data-empty-groups]');
   const emptyTable = document.querySelector('[data-empty-table]');
   const filterCount = document.querySelector('[data-filter-count]');
+
+  function formatShortLocation(raw) {
+    // "Friedrichshain · Bänschstr. 42, 10247 Berlin" -> "Bänschstr. 42, Friedrichshain"
+    const parts = raw.split('·').map(s => s.trim());
+    if (parts.length === 2) {
+      const street = parts[1].split(',')[0].trim();
+      return `${street}, ${parts[0]}`;
+    }
+    return raw;
+  }
+
+  function renderMobileDayCards(rows) {
+    if (!scheduleDays) return;
+    scheduleDays.innerHTML = '';
+
+    const byDay = new Map();
+    rows.forEach(row => {
+      const cells = row.querySelectorAll('td');
+      const day = cells[0].textContent.trim();
+      const time = cells[1].textContent.trim().replace(/\s*Uhr$/, '');
+      const group = cells[2].textContent.trim();
+      const loc = formatShortLocation(cells[3].textContent.trim());
+
+      if (!byDay.has(day)) byDay.set(day, []);
+      byDay.get(day).push({ time, group, loc });
+    });
+
+    byDay.forEach((items, day) => {
+      const card = document.createElement('div');
+      card.className = 'day-card';
+
+      const heading = document.createElement('h4');
+      heading.className = 'day-card__title';
+      heading.textContent = day;
+      card.appendChild(heading);
+
+      const list = document.createElement('ul');
+      list.className = 'day-card__list';
+
+      const uniqueLocs = [...new Set(items.map(i => i.loc))];
+
+      items.forEach(item => {
+        const li = document.createElement('li');
+        li.className = 'day-card__item';
+
+        const timeEl = document.createElement('span');
+        timeEl.className = 'day-card__time';
+        timeEl.textContent = `${item.time} Uhr`;
+
+        const groupEl = document.createElement('span');
+        groupEl.className = 'day-card__group';
+        groupEl.textContent = item.group;
+
+        li.append(timeEl, groupEl);
+
+        if (uniqueLocs.length > 1) {
+          const locEl = document.createElement('span');
+          locEl.className = 'day-card__loc';
+          locEl.textContent = item.loc;
+          li.appendChild(locEl);
+        }
+
+        list.appendChild(li);
+      });
+
+      card.appendChild(list);
+
+      if (uniqueLocs.length === 1) {
+        const footerLoc = document.createElement('p');
+        footerLoc.className = 'day-card__footer-loc';
+        footerLoc.textContent = uniqueLocs[0];
+        card.appendChild(footerLoc);
+      }
+
+      scheduleDays.appendChild(card);
+    });
+  }
 
   function applyGroupFilters() {
     let visibleCards = 0;
@@ -181,15 +260,24 @@
       if (cardHasMatch) visibleCards++;
     });
 
-    let visibleRows = 0;
+    const matchingRows = [];
     scheduleRows.forEach(row => {
       const rLoc = row.getAttribute('data-loc');
       const rDay = row.getAttribute('data-day');
       const match = (activeLoc === 'alle' || rLoc === activeLoc) &&
                     (activeDay === 'alle' || rDay === activeDay);
       row.classList.toggle('is-hidden', !match);
-      if (match) visibleRows++;
+      if (match) matchingRows.push(row);
     });
+
+    const visibleRows = matchingRows.length;
+
+    // Variante A: Kompakten Wochenplan bei einzelnem Wochentag ausblenden
+    if (scheduleWrap) {
+      scheduleWrap.hidden = activeDay !== 'alle';
+    }
+
+    renderMobileDayCards(matchingRows);
 
     if (emptyCards) emptyCards.classList.toggle('is-visible', visibleCards === 0);
     if (emptyTable) emptyTable.classList.toggle('is-visible', visibleRows === 0);

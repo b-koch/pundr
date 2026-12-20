@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Anonymer Profilplatzhalter">
+  <defs>
+    <clipPath id="badge-clip">
+      <circle cx="200" cy="200" r="138" />
+    </clipPath>
+  </defs>
+  <rect width="400" height="400" fill="#f7eff3" />
+  <circle cx="200" cy="200" r="138" fill="#e6d3dc" />
+  <g clip-path="url(#badge-clip)" fill="#8f3d63">
+    <circle cx="200" cy="162" r="50" />
+    <circle cx="200" cy="314" r="88" />
+  </g>
+</svg>

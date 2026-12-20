@@ -1,7 +1,6 @@
 /* ==========================================================================
    Praxis für Ergotherapie Promny & Reichenbach GbR
-   Modernes, helles Design — Akzente aus Logo & Originalseite
-   Vollständig lokal, DSGVO-konform, ohne externe CDNs oder Fonts
+     Vollständig lokal, DSGVO-konform, ohne externe CDNs oder Fonts
    ========================================================================== */
 
 :root {
@@ -868,6 +867,10 @@ h3 {
   box-shadow: var(--shadow-xs);
 }
 
+.schedule-wrap[hidden] {
+  display: none;
+}
+
 .schedule-wrap__head {
   display: flex;
   flex-wrap: wrap;
@@ -922,6 +925,11 @@ h3 {
   background: var(--bg-tint-rose);
 }
 
+/* Desktop: mobile Tages-Karten ausblenden */
+.schedule-days {
+  display: none;
+}
+
 .empty-state {
   display: none;
   padding: 18px;
@@ -946,6 +954,79 @@ h3 {
   justify-content: space-between;
   gap: 8px 18px;
   align-items: center;
+}
+
+/* Mobil: gruppierte Tages-Karten statt Tabelle */
+@media (max-width: 720px) {
+  .schedule-wrap {
+    padding: 16px;
+  }
+
+  .table-scroll {
+    display: none;
+  }
+
+  .schedule-days {
+    display: grid;
+    gap: 12px;
+  }
+
+  .day-card {
+    background: var(--bg-tint-rose);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+
+  .day-card__title {
+    margin: 0 0 8px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--plum-deep);
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .day-card__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+
+  .day-card__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 12px;
+  }
+
+  .day-card__time {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .day-card__group {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--berry);
+  }
+
+  .day-card__loc,
+  .day-card__footer-loc {
+    margin: 8px 0 0;
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    line-height: 1.35;
+  }
+
+  .day-card__loc {
+    width: 100%;
+    margin-top: 2px;
+  }
 }
 
 /* ==========================================================================
@@ -1111,17 +1192,44 @@ h3 {
 
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 16px;
-  margin-bottom: 1.75rem;
+}
+
+/* Tablet */
+@media (max-width: 1040px) {
+  .team-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Smartphone: 2 kompakte Spalten statt schmaler Streifen */
+@media (max-width: 720px) {
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .team-card figcaption {
+    padding: 10px 10px 12px;
+    font-size: 0.9rem;
+    line-height: 1.35;
+  }
+}
+
+/* Sehr schmale Displays (z. B. 320–380 px) */
+@media (max-width: 380px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .team-card {
-  background: #fff;
+  margin: 0;
+  min-width: 0;
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  border-radius: 16px;
   overflow: hidden;
-  box-shadow: var(--shadow-xs);
   display: flex;
   flex-direction: column;
 }
@@ -1130,8 +1238,15 @@ h3 {
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  object-position: center top;
-  background: var(--bg-tint-rose);
+  object-position: top center;
+  display: block;
+  border-radius: 16px 16px 0 0;
+}
+
+.team-card figcaption {
+  padding: 12px 14px 16px;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .team-card__body {
@@ -1155,27 +1270,6 @@ h3 {
   margin: 0;
 }
 
-.team-card--hiring {
-  border-style: dashed;
-  border-color: var(--berry);
-  background: var(--bg-tint-rose);
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 20px 16px;
-  gap: 10px;
-}
-
-.team-card--hiring img {
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  background: #fff;
-  padding: 6px;
-  border: 1px solid var(--border-strong);
-  object-fit: contain;
-}
-
 .team-note {
   background: var(--bg-tint-gold);
   border: 1px solid #ead4a0;
@@ -1188,6 +1282,7 @@ h3 {
 
 /* Stellenausschreibung Accordion */
 .career-card {
+  margin-top: clamp(24px, 3vw, 36px);
   background: #fff;
   border: 1px solid var(--border);
   border-left: 5px solid var(--ochre-brand);
@@ -1393,7 +1488,7 @@ h3 {
 }
 
 .cta-band h2 {
-  color: var(--gold-brand); /* 8.67:1 AAA auf #460022! */
+  color: var(--gold-brand);
   margin-bottom: 0.45rem;
 }
 
@@ -1824,7 +1919,6 @@ h3 {
     padding: 8px 10px;
   }
 
-
   .main-nav .nav-cta {
     margin: 6px 0 0;
     text-align: center;
@@ -1842,8 +1936,7 @@ h3 {
 @media (max-width: 600px) {
   .offer-grid,
   .audience-split,
-  .facts-strip,
-  .team-grid {
+  .facts-strip {
     grid-template-columns: 1fr;
   }
 

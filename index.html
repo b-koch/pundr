@@ -35,7 +35,7 @@
         </span>
       </a>
 
-      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="hauptnavigation">Menü ☰</button>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="hauptnavigation">☰</button>
 
       <nav id="hauptnavigation" class="main-nav" data-main-nav aria-label="Hauptnavigation">
         <div class="nav-item nav-item--has-menu" data-dropdown>
@@ -385,6 +385,8 @@
                   </tbody>
                 </table>
               </div>
+              <!-- Mobil: pro Tag genau eine Karte (wird per JS aus der Tabelle erzeugt) -->
+              <div class="schedule-days" data-schedule-days></div>
               <p class="empty-state" data-empty-table>Keine Termine im gewählten Filter.</p>
               <div class="notice-bar">
                 <span><strong>Hinweis:</strong> Gruppenzeiten können sich je nach Nachfrage ändern. Ein ca. 30-minütiges Kennenlerngespräch hilft bei der Auswahl des passenden Angebots.</span>
@@ -426,10 +428,6 @@
           </div>
           <div class="principle-card">
             <span class="principle-card__num" aria-hidden="true">3</span>
-            <p><strong>Gemeinsamer Behandlungsplan</strong>Er dient als Leitfaden für den therapeutischen Prozess und ergibt sich aus Erkrankung, Ihren Bedürfnissen und dem Befund.</p>
-          </div>
-          <div class="principle-card">
-            <span class="principle-card__num" aria-hidden="true">4</span>
             <p><strong>Einzel-, Gruppen- oder Hausbesuchstherapie</strong>Praxisnah, alltagsorientiert und auf Wunsch im Austausch mit Angehörigen, Erzieher:innen oder Lehrkräften.</p>
           </div>
         </div>
@@ -660,67 +658,61 @@
 
         <div class="team-grid">
           <figure class="team-card">
-            <img class="team-card__img" src="assets/team-1.jpg" alt="Portrait einer Ergotherapeutin des Teams" loading="lazy">
+            <img class="team-card__img" src="assets/team/solveig-promny-card.jpg" alt="Portrait der Ergotherapeutin Solveig Promny" loading="lazy">
             <figcaption class="team-card__body">
               <p class="team-card__name">Solveig Promny</p>
-              <p class="team-card__role">Staatlich anerkannte Ergotherapeutin, Praxisinhaberin, Schwerpunkte: Psychiatrie, Gerontopsychiatrie.</p>
+              <p class="team-card__role"><i>Staatlich anerkannte Ergotherapeutin</i><br><i>Praxisinhaberin</i><br><b>Schwerpunkte</b>: Psychiatrie, Gerontopsychiatrie.</p>
             </figcaption>
           </figure>
           <figure class="team-card">
-            <img class="team-card__img" src="assets/team-2.jpg" alt="Portrait einer Ergotherapeutin des Teams" loading="lazy">
+            <img class="team-card__img" src="assets/team/lisa-reichenbach-card.jpg" alt="Portrait der Ergotherapeutin Lisa Reichenbach" loading="lazy">
             <figcaption class="team-card__body">
               <p class="team-card__name">Lisa Reichenbach</p>
-              <p class="team-card__role">Staatlich anerkannte Ergotherapeutin, Praxisinhaberin, Schwerpunkte: Psychiatrie, ADHS im Erwachsenenalter, Neurologie, Neurofeedback</p>
+              <p class="team-card__role"><i>Staatlich anerkannte Ergotherapeutin</i><br><i>Praxisinhaberin</i><br><b>Schwerpunkte</b>: Psychiatrie, ADHS im Erwachsenenalter, Neurologie, Neurofeedback</p>
             </figcaption>
           </figure>
           <figure class="team-card">
-            <img class="team-card__img" src="assets/team-3.jpg" alt="Portrait einer Ergotherapeutin des Teams" loading="lazy">
+            <img class="team-card__img" src="assets/team/maria-gennis-card.jpg" alt="Portrait der Ergotherapeutin Maria Gennis" loading="lazy">
             <figcaption class="team-card__body">
               <p class="team-card__name">Maria Gennis</p>
-              <p class="team-card__role">Staatlich anerkannte Ergotherapeutin, Schwerpunkte: Pädiatrie, Psychiatrie</p>
+              <p class="team-card__role"><i>Staatlich anerkannte Ergotherapeutin</i><br><b>Schwerpunkte</b>: Pädiatrie, Psychiatrie</p>
             </figcaption>
           </figure>
           <figure class="team-card">
-            <img class="team-card__img" src="assets/team-4.jpg" alt="Portrait einer Ergotherapeutin des Teams" loading="lazy">
+            <img class="team-card__img" src="assets/team/susanne-thinius-card.jpg" alt="Portrait der Ergotherapeutin Susanne Thinius" loading="lazy">
             <figcaption class="team-card__body">
               <p class="team-card__name">Susanne Thinius</p>
-              <p class="team-card__role">Staatlich anerkannte Ergotherapeutin, Schwerpunkte: Handtherapie, Neurologie und Pädiatrie</p>
+              <p class="team-card__role"><i>Staatlich anerkannte Ergotherapeutin</i><br><b>Schwerpunkte</b>: Handtherapie, Neurologie und Pädiatrie</p>
             </figcaption>
           </figure>
           <figure class="team-card">
-            <img class="team-card__img" src="assets/team-5.jpg" alt="Portrait einer Ergotherapeutin des Teams" loading="lazy">
+            <img class="team-card__img" src="assets/team/maja-stamm-card.jpg" alt="Portrait der Ergotherapeutin Maja Stamm" loading="lazy">
             <figcaption class="team-card__body">
               <p class="team-card__name">Maja Stamm</p>
-              <p class="team-card__role">Staatlich anerkannte Ergotherapeutin, Schwerpunkte: Psychiatrie, Psychiatrische Gruppentherapie</p>
+              <p class="team-card__role"><i>Staatlich anerkannte Ergotherapeutin</i><br><b>Schwerpunkte</b>: Psychiatrie, Psychiatrische Gruppentherapie</p>
             </figcaption>
           </figure>
           <figure class="team-card">
-            <img class="team-card__img" src="assets/team-6.jpg" alt="Portrait einer Ergotherapeutin des Teams" loading="lazy">
+            <img class="team-card__img" src="assets/team/miriam-lubei-card.jpg" alt="Portrait der Ergotherapeutin Miriam Lubei" loading="lazy">
             <figcaption class="team-card__body">
               <p class="team-card__name">Miriam Lubei</p>
-              <p class="team-card__role">Staatlich anerkannte Ergotherapeutin, Schwerpunkte: Pädiatrie, Handtherapie und Neurologie</p>
+              <p class="team-card__role"><i>Staatlich anerkannte Ergotherapeutin</i><br><b>Schwerpunkte</b>: Pädiatrie, Handtherapie und Neurologie</p>
             </figcaption>
           </figure>
           <figure class="team-card">
-            <img class="team-card__img" src="assets/team-7.jpg" alt="Portrait einer Ergotherapeutin des Teams" loading="lazy">
+            <img class="team-card__img" src="assets/team/lisa-koenig-card.jpg" alt="Portrait der Ergotherapeutin Lisa König" loading="lazy">
             <figcaption class="team-card__body">
               <p class="team-card__name">Lisa König</p>
-              <p class="team-card__role">Staatlich anerkannte Ergotherapeutin, Schwerpunkte: Pädiatrie und Psychiatrie</p>
+              <p class="team-card__role"><i>Staatlich anerkannte Ergotherapeutin</i><br><b>Schwerpunkte</b>: Pädiatrie und Psychiatrie</p>
             </figcaption>
           </figure>
           <figure class="team-card">
-            <img class="team-card__img" src="assets/team-anonym.jpg" alt="Portrait einer Ergotherapeutin des Teams" loading="lazy">
+            <img class="team-card__img" src="assets/team/anonym.svg" alt="Portrait der Ergotherapeutin Petra Markstein" loading="lazy">
             <figcaption class="team-card__body">
               <p class="team-card__name">Petra Markstein</p>
-              <p class="team-card__role">Staatlich anerkannte Ergotherapeutin, Schwerpunkte: Pädiatrie und Neurofeedback</p>
+              <p class="team-card__role"><i>Staatlich anerkannte Ergotherapeutin</i><br><b>Schwerpunkte</b>: Pädiatrie und Neurofeedback</p>
             </figcaption>
           </figure>
-          <div class="team-card team-card--hiring">
-            <img src="assets/logo.png" alt="Logo Praxis für Ergotherapie">
-            <p class="team-card__name">Wir suchen Verstärkung!</p>
-            <p class="team-card__role">Ergotherapeut:in (m/w/d) für Handtherapie, Pädiatrie &amp; Neurologie</p>
-            <a class="btn btn--primary btn--sm" href="#stelle">Zur Stelle ↓</a>
-          </div>
         </div>
 
         <!-- Aufklappbare Stellenausschreibung -->
@@ -798,32 +790,31 @@
             </div>
 
             <div class="gallery-grid" aria-label="Einblicke Praxis Friedrichshain">
-              <button type="button" class="gallery-btn" data-zoom="assets/fh-empfang.jpg" data-caption="Praxis Friedrichshain – Empfangsbereich">
-                <img src="assets/fh-empfang.jpg" alt="Empfangsbereich der Praxis in Friedrichshain" loading="lazy">
+              <button type="button" class="gallery-btn" data-zoom="assets/raeumlichkeiten/fh-empfang.jpg" data-caption="Praxis Friedrichshain – Empfangsbereich">
+                <img src="assets/raeumlichkeiten/fh-empfang.jpg" alt="Empfangsbereich der Praxis in Friedrichshain" loading="lazy">
               </button>
-              <button type="button" class="gallery-btn" data-zoom="assets/fh-gruppenraum.jpg" data-caption="Praxis Friedrichshain – Gruppen- &amp; Spieleraum">
-                <img src="assets/fh-gruppenraum.jpg" alt="Heller Gruppenraum mit Holztisch und Spieleregal" loading="lazy">
+              <button type="button" class="gallery-btn" data-zoom="assets/raeumlichkeiten/fh-gruppenraum.jpg" data-caption="Praxis Friedrichshain – Gruppen- &amp; Spieleraum">
+                <img src="assets/raeumlichkeiten/fh-gruppenraum.jpg" alt="Heller Gruppenraum mit Holztisch und Spieleregal" loading="lazy">
               </button>
-              <button type="button" class="gallery-btn" data-zoom="assets/fh-werkraum.jpg" data-caption="Praxis Friedrichshain – Werkraum mit Hobelbank">
-                <img src="assets/fh-werkraum.jpg" alt="Werkraum mit Hobelbank und Werkzeugwand" loading="lazy">
+              <button type="button" class="gallery-btn" data-zoom="assets/raeumlichkeiten/fh-werkraum.jpg" data-caption="Praxis Friedrichshain – Werkraum mit Hobelbank">
+                <img src="assets/raeumlichkeiten/fh-werkraum.jpg" alt="Werkraum mit Hobelbank und Werkzeugwand" loading="lazy">
               </button>
-              <button type="button" class="gallery-btn" data-zoom="assets/fh-bewegungsraum.jpg" data-caption="Praxis Friedrichshain – Bewegungs- &amp; Wahrnehmungsraum">
-                <img src="assets/fh-bewegungsraum.jpg" alt="Bewegungsraum mit Schaukel, Matten und Holzgerüst" loading="lazy">
+              <button type="button" class="gallery-btn" data-zoom="assets/raeumlichkeiten/fh-bewegungsraum.jpg" data-caption="Praxis Friedrichshain – Bewegungs- &amp; Wahrnehmungsraum">
+                <img src="assets/raeumlichkeiten/fh-bewegungsraum.jpg" alt="Bewegungsraum mit Schaukel, Matten und Holzgerüst" loading="lazy">
               </button>
-              <button type="button" class="gallery-btn" data-zoom="assets/fh-garderobe.jpg" data-caption="Praxis Friedrichshain – Durchgang &amp; Kinder-Garderobe">
-                <img src="assets/fh-garderobe.jpg" alt="Flur mit bunter Wandgarderobe" loading="lazy">
+              <button type="button" class="gallery-btn" data-zoom="assets/raeumlichkeiten/fh-garderobe.jpg" data-caption="Praxis Friedrichshain – Durchgang &amp; Kinder-Garderobe">
+                <img src="assets/raeumlichkeiten/fh-garderobe.jpg" alt="Flur mit bunter Wandgarderobe" loading="lazy">
               </button>
-              <button type="button" class="gallery-btn" data-zoom="assets/fh-wartebereich.jpg" data-caption="Praxis Friedrichshain – Spielecke im Wartebereich">
-                <img src="assets/fh-wartebereich.jpg" alt="Wartebereich mit Kindertisch und Büchern" loading="lazy">
+              <button type="button" class="gallery-btn" data-zoom="assets/raeumlichkeiten/fh-wartebereich.jpg" data-caption="Praxis Friedrichshain – Spielecke im Wartebereich">
+                <img src="assets/raeumlichkeiten/fh-wartebereich.jpg" alt="Wartebereich mit Kindertisch und Büchern" loading="lazy">
               </button>
             </div>
 
             <div class="map-frame">
-              <button type="button" class="map-frame__btn" data-zoom="assets/map-friedrichshain.jpg" data-caption="Anfahrt Lageplan – Praxis Friedrichshain, Bänschstraße 42">
-                <img src="assets/map-friedrichshain.jpg" alt="Lageplan Praxis Friedrichshain, Bänschstraße 42, mit U5 und Tram 21" loading="lazy">
+              <button type="button" class="map-frame__btn" data-zoom="assets/lageplan/map-friedrichshain.jpg" data-caption="Anfahrt Lageplan – Praxis Friedrichshain, Bänschstraße 42">
+                <img src="assets/lageplan/map-friedrichshain.jpg" alt="Lageplan Praxis Friedrichshain, Bänschstraße 42, mit U5 und Tram 21" loading="lazy">
               </button>
               <div class="map-frame__caption">
-                <span>Original-Lageplan (kein externes Tracking)</span>
                 <span>Klick zum Vergrößern</span>
               </div>
             </div>
@@ -852,20 +843,19 @@
             </div>
 
             <div class="gallery-grid gallery-grid--two" aria-label="Einblicke Praxis Karlshorst">
-              <button type="button" class="gallery-btn" data-zoom="assets/kh-flur.jpg" data-caption="Praxis Karlshorst – Flur &amp; Wartebereich">
-                <img src="assets/kh-flur.jpg" alt="Heller Flur und Wartebereich in Karlshorst" loading="lazy">
+              <button type="button" class="gallery-btn" data-zoom="assets/raeumlichkeiten/kh-flur.jpg" data-caption="Praxis Karlshorst – Flur &amp; Wartebereich">
+                <img src="assets/raeumlichkeiten/kh-flur.jpg" alt="Heller Flur und Wartebereich in Karlshorst" loading="lazy">
               </button>
-              <button type="button" class="gallery-btn" data-zoom="assets/kh-behandlungsraum.jpg" data-caption="Praxis Karlshorst – Behandlungsraum">
-                <img src="assets/kh-behandlungsraum.jpg" alt="Ruhiger Behandlungsraum mit Liege und Tisch in Karlshorst" loading="lazy">
+              <button type="button" class="gallery-btn" data-zoom="assets/raeumlichkeiten/kh-behandlungsraum.jpg" data-caption="Praxis Karlshorst – Behandlungsraum">
+                <img src="assets/raeumlichkeiten/kh-behandlungsraum.jpg" alt="Ruhiger Behandlungsraum mit Liege und Tisch in Karlshorst" loading="lazy">
               </button>
             </div>
 
             <div class="map-frame" style="margin-top:auto;">
-              <button type="button" class="map-frame__btn" data-zoom="assets/map-karlshorst.jpg" data-caption="Anfahrt Lageplan – Praxis Karlshorst, Wandlitzstraße 37">
-                <img src="assets/map-karlshorst.jpg" alt="Lageplan Praxis Karlshorst, Wandlitzstraße 37, mit S Karlshorst und Tram M17, 27, 37, 21" loading="lazy">
+              <button type="button" class="map-frame__btn" data-zoom="assets/lageplan/map-karlshorst.jpg" data-caption="Anfahrt Lageplan – Praxis Karlshorst, Wandlitzstraße 37">
+                <img src="assets/lageplan/map-karlshorst.jpg" alt="Lageplan Praxis Karlshorst, Wandlitzstraße 37, mit S Karlshorst und Tram M17, 27, 37, 21" loading="lazy">
               </button>
               <div class="map-frame__caption">
-                <span>Original-Lageplan (kein externes Tracking)</span>
                 <span>Klick zum Vergrößern</span>
               </div>
             </div>
