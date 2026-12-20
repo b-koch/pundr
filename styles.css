@@ -1411,6 +1411,13 @@ h3 {
   border-color: #2f6b3e;
 }
 
+.transit-pill--t {
+  background: #be1414;
+  color: #fff;
+  border-color: #be1414;
+}
+
+
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
