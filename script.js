@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  // 1. Mobile Navigation & Dropdown-Menüs (Erwachsene / Pädiatrie)
+  // Mobile Navigation & Dropdown-Menüs (Erwachsene / Pädiatrie)
   const navToggle = document.querySelector('[data-nav-toggle]');
   const mainNav = document.querySelector('[data-main-nav]');
   const dropdowns = Array.from(document.querySelectorAll('[data-dropdown]'));
@@ -84,19 +84,7 @@
     });
   }
 
-  // 2. Redaktionshinweise ein-/ausblenden
-  const draftToggles = document.querySelectorAll('[data-toggle-draft]');
-  draftToggles.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const hidden = document.body.classList.toggle('hide-draft');
-      draftToggles.forEach(b => {
-        b.textContent = hidden ? 'Entwurfshinweise einblenden' : 'Entwurfshinweise ausblenden';
-        b.setAttribute('aria-pressed', String(hidden));
-      });
-    });
-  });
-
-  // 3. Fachbereich-Tabs (Krankheitsbilder) mit Tastaturnavigation
+  // Fachbereich-Tabs (Krankheitsbilder) mit Tastaturnavigation
   const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
   const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
 
@@ -154,7 +142,7 @@
     }
   });
 
-  // 4. Filter für Gruppentherapie (synchronisiert Karten & Wochenplan)
+  // Filter für Gruppentherapie (synchronisiert Karten & Wochenplan)
   let activeLoc = 'alle';
   let activeDay = 'alle';
 
@@ -304,7 +292,7 @@
 
   applyGroupFilters();
 
-  // 5. Schlanke native Lightbox für Praxisbilder & Lagepläne
+  // Schlanke native Lightbox für Praxisbilder & Lagepläne
   const lightbox = document.querySelector('[data-lightbox]');
   const lbImg = document.querySelector('[data-lightbox-img]');
   const lbCap = document.querySelector('[data-lightbox-caption]');
@@ -351,6 +339,22 @@
       }
       if (lightbox && lightbox.classList.contains('is-open')) closeLightbox();
       closeMobileNav();
+    }
+  });
+  // Lageplan-Klick öffnet Google Maps
+  document.querySelectorAll('a[data-maps-link]').forEach(link => {
+    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const isAndroid = /Android/i.test(navigator.userAgent);
+    const address = link.getAttribute('href')
+      .replace(/^https:\/\/maps\.google\.com\/maps\?daddr=/, '');
+
+    if (isAndroid) {
+      // Öffnet Google Maps App (oder andere installierte Karten-App)
+      link.href = 'geo:0,0?q=' + encodeURIComponent(address);
+    } else if (isIOS) {
+      // Wenn Google Maps installiert ist, App öffnen, sonst Webseite
+      link.href = 'comgooglemaps://?daddr=' + encodeURIComponent(address)
+        + '&fallbackUrl=' + encodeURIComponent(link.href);
     }
   });
 })();

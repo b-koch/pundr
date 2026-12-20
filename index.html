@@ -10,6 +10,11 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="demo-banner" role="note">
+    <strong>Designvorschlag:</strong>
+    Dies ist nicht die echte Website von Promny &amp; Reichenbach,
+    sondern ein unverbindlicher Entwurf zur Ansicht.
+  </div>
   <a class="skip-link" href="#inhalt">Direkt zum Inhalt springen</a>
 
   <!-- Kompakte Kontakt-Topbar -->
@@ -168,7 +173,7 @@
               <div id="erwachsene-einzel" class="mini-box">
                 <h4>Einzeltherapie</h4>
                 <p>Individuelle Behandlung in Orthopädie/Traumatologie (inkl. Handtherapie), Neurologie, Psychiatrie, Rheumatologie und Geriatrie – bei Bedarf auch als Hausbesuch.</p>
-                <a class="mini-box__link" href="#fachbereiche" data-open-tab="tab-orthopaedie">Fachbereiche ansehen →</a>
+                <a class="mini-box__link" href="#fachbereiche" data-open-tab="tab-psychiatrie">Fachbereiche ansehen →</a>
               </div>
               <div id="erwachsene-gruppe" class="mini-box">
                 <h4>Gruppentherapie</h4>
@@ -775,7 +780,6 @@
                 <h3 style="margin-bottom:2px;">Praxis Friedrichshain</h3>
                 <span style="font-size:0.9rem;color:var(--ink-muted);">Bänschstraße 42 · 10247 Berlin</span>
               </div>
-              <span class="badge badge--fh">Hauptstandort</span>
             </div>
 
             <div class="contact-list">
@@ -785,7 +789,7 @@
               <span><strong>Gruppen vor Ort:</strong> Handwerk (Mo), ADL &amp; Achtsamkeit (Do)</span>
               <div class="transit-list" aria-label="ÖPNV Anbindung Friedrichshain">
                 <span class="transit-pill transit-pill--u">U5 Frankfurter Tor / Samariterstr.</span>
-                <span class="transit-pill">Tram 21 Bersarinplatz · Forckenbeckpl. · Proskauer Str. · Samariterstr.</span>
+                <span class="transit-pill">Tram 21 Proskauer Str.</span>
               </div>
             </div>
 
@@ -810,12 +814,16 @@
               </button>
             </div>
 
-            <div class="map-frame">
-              <button type="button" class="map-frame__btn" data-zoom="assets/lageplan/map-friedrichshain.jpg" data-caption="Anfahrt Lageplan – Praxis Friedrichshain, Bänschstraße 42">
+            <div class="map-frame" style="margin-top:auto;">
+              <a class="map-frame__btn"
+                href="http://maps.google.com/maps?daddr=Baenschstrasse+42+10247+Berlin"
+                target="_blank"
+                rel="noopener"
+                data-maps-link>
                 <img src="assets/lageplan/map-friedrichshain.jpg" alt="Lageplan Praxis Friedrichshain, Bänschstraße 42, mit U5 und Tram 21" loading="lazy">
-              </button>
+              </a>
               <div class="map-frame__caption">
-                <span>Klick zum Vergrößern</span>
+                <span>Klick für Route in Google Maps</span>
               </div>
             </div>
           </article>
@@ -827,7 +835,6 @@
                 <h3 style="margin-bottom:2px;">Praxis Karlshorst</h3>
                 <span style="font-size:0.9rem;color:var(--ink-muted);">Wandlitzstraße 37 · 10318 Berlin</span>
               </div>
-              <span class="badge badge--kh">Standort Ost</span>
             </div>
 
             <div class="contact-list">
@@ -836,9 +843,9 @@
               <span><strong>E-Mail:</strong> <a href="mailto:kontakt@ergo-karlshorst.de">kontakt@ergo-karlshorst.de</a></span>
               <span><strong>Gruppen vor Ort:</strong> Kunsttherapie &amp; Achtsamkeit (Di)</span>
               <div class="transit-list" aria-label="ÖPNV Anbindung Karlshorst">
-                <span class="transit-pill transit-pill--s">S Karlshorst</span>
-                <span class="transit-pill">Tram M17 · 27 · 37</span>
-                <span class="transit-pill">Tram 21 Stechlinstr. · Stühlinger Str.</span>
+                <span class="transit-pill transit-pill--s">S3 Karlshorst</span>
+                <span class="transit-pill">Tram M17 · 27 · 37 S-Karlshorst</span>
+                <span class="transit-pill">Tram 21 Stechlinstr.</span>
               </div>
             </div>
 
@@ -852,11 +859,15 @@
             </div>
 
             <div class="map-frame" style="margin-top:auto;">
-              <button type="button" class="map-frame__btn" data-zoom="assets/lageplan/map-karlshorst.jpg" data-caption="Anfahrt Lageplan – Praxis Karlshorst, Wandlitzstraße 37">
-                <img src="assets/lageplan/map-karlshorst.jpg" alt="Lageplan Praxis Karlshorst, Wandlitzstraße 37, mit S Karlshorst und Tram M17, 27, 37, 21" loading="lazy">
-              </button>
+              <a class="map-frame__btn"
+                href="http://maps.google.com/maps?daddr=Wandlitzstrasse+37+10318+Berlin"
+                target="_blank"
+                rel="noopener"
+                data-maps-link>
+                <img src="assets/lageplan/map-karlshorst.jpg" alt="Lageplan Praxis Karlshorst, Wandlitzstraße 37" loading="lazy">
+              </a>
               <div class="map-frame__caption">
-                <span>Klick zum Vergrößern</span>
+                <span>Klick für Route in Google Maps</span>
               </div>
             </div>
           </article>
