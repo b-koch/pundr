@@ -122,51 +122,6 @@ summary:focus-visible {
   margin-inline: auto;
 }
 
-/* Hinweis-Modus (Hinweis: nur für dev) */
-.draft-banner {
-  background: var(--bg-tint-gold);
-  border-bottom: 1px solid #ead4a0;
-  color: var(--gold-ink-dark);
-  font-size: 0.875rem;
-}
-
-.draft-banner__inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 16px;
-  padding: 9px 0;
-}
-
-.draft-banner strong {
-  color: var(--plum-deep);
-}
-
-.draft-toggle-btn {
-  appearance: none;
-  border: 1px solid var(--gold-ink);
-  background: #fff;
-  color: var(--gold-ink-dark);
-  font: inherit;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  padding: 5px 12px;
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.draft-toggle-btn:hover {
-  background: var(--plum-deep);
-  border-color: var(--plum-deep);
-  color: #fff;
-}
-
-body.hide-draft .draft-only {
-  display: none !important;
-}
-
 /* Topbar / Kontaktleiste */
 .topbar {
   background: var(--plum-deep);
@@ -1903,7 +1858,7 @@ h3 {
 
 /* Druckansicht für Praxis-Aushang (Gruppenübersicht) */
 @media print {
-  .draft-banner, .topbar, .site-header, .filter-bar, .gallery-grid, .cta-band, .lightbox {
+  .topbar, .site-header, .filter-bar, .gallery-grid, .cta-band, .lightbox {
     display: none !important;
   }
   body {
