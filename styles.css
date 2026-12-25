@@ -424,8 +424,6 @@ h3 {
   overflow: hidden;
   padding: clamp(2.4rem, 5vw, 4.1rem) 0 clamp(2.6rem, 5vw, 4rem);
   background:
-    radial-gradient(ellipse 60% 55% at 96% 8%, rgba(206, 98, 151, 0.14), transparent 65%),
-    radial-gradient(ellipse 48% 50% at 4% 95%, rgba(239, 179, 14, 0.12), transparent 65%),
     linear-gradient(180deg, #ffffff 0%, var(--bg-page) 100%);
   border-bottom: 1px solid var(--border);
 }
