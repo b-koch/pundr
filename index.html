@@ -1,6 +1,5 @@
 <!doctype html>
 <html lang="de">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -151,7 +150,7 @@
       color: var(--text-muted);
     }
 
-    .note p+p {
+    .note p + p {
       margin-top: 0.5rem;
     }
 
@@ -292,90 +291,111 @@
       align-items: center;
       justify-content: center;
       padding: 1rem;
-      background: rgba(35, 26, 31, 0.92);
-      overflow: auto;
+      background: rgba(35, 26, 31, 0.86);
     }
 
     .lightbox.is-open {
       display: flex;
     }
 
-    .lightbox.is-zoomed {
-      align-items: flex-start;
-      justify-content: flex-start;
-      padding: 4rem 1rem 1.5rem;
-    }
-
-    .lightbox__dialog {
-      max-width: 100%;
-      max-height: 100%;
-      margin: auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .lightbox__img {
-      max-width: 96vw;
-      max-height: 90vh;
-      width: auto;
-      height: auto;
-      border-radius: 0.35rem;
+    .lightbox__panel {
+      width: min(1160px, 100%);
+      height: min(94dvh, 980px);
       background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
       box-shadow: var(--shadow-md);
-      cursor: zoom-in;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      overflow: hidden;
     }
 
-    .lightbox.is-zoomed .lightbox__img {
-      max-width: none;
-      max-height: none;
-      cursor: zoom-out;
+    .lightbox__bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      padding: 0.75rem 1rem;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
     }
 
     .lightbox__caption {
       margin: 0;
-      color: #f8ecf2;
       font-size: 0.9rem;
-      text-align: center;
+      font-weight: 600;
+      color: var(--brand-deep);
     }
 
     .lightbox__controls {
-      position: fixed;
-      top: 0.75rem;
-      right: 0.75rem;
-      z-index: 210;
       display: flex;
+      align-items: center;
       gap: 0.5rem;
     }
 
     .lightbox__btn {
-      height: 2.5rem;
-      padding: 0 0.9rem;
+      height: 2.25rem;
+      padding: 0 0.85rem;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--bg-surface);
       color: var(--brand-deep);
       font: inherit;
-      font-size: 0.875rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      line-height: 1;
       cursor: pointer;
     }
 
     .lightbox__close {
-      width: 2.5rem;
+      width: 2.25rem;
       padding: 0;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
+      line-height: 1;
     }
 
     .lightbox__btn:hover,
     .lightbox__btn:focus-visible {
       background: var(--bg-tint-fh);
-      outline: 3px solid var(--accent-kh-decor);
+      outline: 3px solid var(--focus-ring);
       outline-offset: 2px;
     }
 
+    .lightbox__viewport {
+      overflow: auto;
+      background: var(--bg-page);
+      padding: 1rem;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .lightbox__img {
+      display: block;
+      width: 100%;
+      max-width: 1080px;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-sm);
+      cursor: zoom-in;
+    }
+
+    .lightbox[data-mode="mobile"] .lightbox__img {
+      max-width: 440px;
+    }
+
+    .lightbox.is-zoomed .lightbox__viewport {
+      justify-content: flex-start;
+    }
+
+    .lightbox.is-zoomed .lightbox__img,
+    .lightbox[data-mode="mobile"].is-zoomed .lightbox__img {
+      width: auto;
+      max-width: none;
+      cursor: zoom-out;
+    }
 
     @media (max-width: 720px) {
       .previews {
@@ -385,10 +405,17 @@
       .preview-mobile {
         max-width: 300px;
       }
+
+      .lightbox {
+        padding: 0.5rem;
+      }
+
+      .lightbox__panel {
+        height: 96dvh;
+      }
     }
   </style>
 </head>
-
 <body>
   <header class="topbar">
     <div class="topbar__inner">
@@ -408,14 +435,9 @@
     </section>
 
     <aside class="note">
-      <h2>Hinweise zu Bildern, Formulierungen &amp; Anpassungen</h2>
-      <p>Beide Entwürfe können später problemlos mit weiteren Fotos – die aktuell noch nicht vorliegen – sowie mit Icons
-        oder Symbolen ergänzt werden. So ließen sich zum Beispiel vereinzelte, bevorzugt aktuellere Bilder der Praxis
-        direkt in die Startseite integrieren, um den Auftritt freundlicher und einladender wirken zu lassen.</p>
-      <p>Sämtliche Inhalte, Farben und Gestaltungselemente lassen sich auf Wunsch anpassen. Es handelt sich ausdrücklich
-        um einen ersten Eindruck und noch nicht um eine fertiggestellte Webseite.</p>
-      <p>Formulierungen und Bezeichnungen können fehlerhaft sein. Es wurde hauptsächlich damit gearbeitet, was auf 
-        der derzeitigen Webseite und Flyern zu finden war. Eine mögliche falsche Bezeichnung ist z.B. <i>"Kunsttherapie"</i>.</p>
+      <h2>Hinweise zu Bildern &amp; Anpassungen</h2>
+      <p>Beide Entwürfe können später problemlos mit weiteren Fotos – die aktuell noch nicht vorliegen – sowie mit Icons oder Symbolen ergänzt werden. So ließen sich zum Beispiel vereinzelte, bevorzugt aktuellere Bilder der Praxis direkt in die Startseite integrieren, um den Auftritt freundlicher und einladender wirken zu lassen.</p>
+      <p>Sämtliche Inhalte, Farben und Gestaltungselemente lassen sich auf Wunsch anpassen. Es handelt sich ausdrücklich um einen ersten Eindruck und noch nicht um eine fertiggestellte Webseite.</p>
     </aside>
 
     <div class="drafts">
@@ -428,23 +450,20 @@
           <a class="btn" href="https://b-koch.github.io/pundr/index-1.html">Entwurf 1 öffnen →</a>
         </div>
         <div class="draft__text">
-          <p>Bei diesem Entwurf stand zunächst die visuelle Gestaltung im Vordergrund. Ziel war es, einen konkreten
-            ersten Eindruck zu vermitteln, wie Farben, Typografie und Flächen im fertigen Auftritt wirken könnten.</p>
+          <p>Bei diesem Entwurf stand zunächst die visuelle Gestaltung im Vordergrund. Ziel war es, einen konkreten ersten Eindruck zu vermitteln, wie Farben, Typografie und Flächen im fertigen Auftritt wirken könnten.</p>
         </div>
         <div class="previews">
           <figure>
-            <button class="preview-btn" type="button" data-src="assets-overview/entwurf-1-desktop.jpg"
-              data-caption="Entwurf 1 – Desktop-Ansicht">
+            <button class="preview-btn" type="button" data-src="assets-overview/entwurf-1-desktop-scroll.jpg" data-mode="desktop" data-caption="Entwurf 1 – Ganzseitige Desktop-Ansicht">
               <img src="assets-overview/entwurf-1-desktop.jpg" alt="Desktop-Vorschau von Entwurf 1" loading="lazy">
             </button>
-            <figcaption>Desktop-Ansicht</figcaption>
+            <figcaption>Desktop-Ansicht (Klick zum Vergrößern)</figcaption>
           </figure>
           <figure class="preview-mobile">
-            <button class="preview-btn" type="button" data-src="assets-overview/entwurf-1-mobile.jpg"
-              data-caption="Entwurf 1 – Mobile-Ansicht">
+            <button class="preview-btn" type="button" data-src="assets-overview/entwurf-1-mobile-scroll.jpg" data-mode="mobile" data-caption="Entwurf 1 – Ganzseitige Mobile-Ansicht">
               <img src="assets-overview/entwurf-1-mobile.jpg" alt="Mobile-Vorschau von Entwurf 1" loading="lazy">
             </button>
-            <figcaption>Mobile-Ansicht</figcaption>
+            <figcaption>Mobile-Ansicht (Klick zum Vergrößern)</figcaption>
           </figure>
         </div>
       </section>
@@ -458,46 +477,45 @@
           <a class="btn" href="https://b-koch.github.io/pundr-2/">Entwurf 2 öffnen →</a>
         </div>
         <div class="draft__text">
-          <p>Hier lag der Schwerpunkt auf der Informationsarchitektur: Gelangen Besucherinnen und Besucher schnell zu
-            den wichtigsten Inhalten? Sind die Themen sauber auf einzelne Bereiche verteilt, statt alles auf einer Seite
-            zu bündeln? Und werden die typischen Fragen beim ersten Besuch direkt beantwortet?</p>
-          <p>Die Optik stand dabei bewusst im Hintergrund und kann frei angepasst oder aus Entwurf 1 übernommen werden.
-            Die abweichenden Farben, Formen und Layouts dienen lediglich dem besseren Vergleich und stellen keine
-            Wertung dar.</p>
+          <p>Hier lag der Schwerpunkt auf der Informationsarchitektur: Gelangen Besucherinnen und Besucher schnell zu den wichtigsten Inhalten? Sind die Themen sauber auf einzelne Bereiche verteilt, statt alles auf einer Seite zu bündeln? Und werden die typischen Fragen beim ersten Besuch direkt beantwortet?</p>
+          <p>Die Optik stand dabei bewusst im Hintergrund und kann frei angepasst oder aus Entwurf 1 übernommen werden. Die abweichenden Farben, Formen und Layouts dienen lediglich dem besseren Vergleich und stellen keine Wertung dar.</p>
         </div>
         <div class="previews">
           <figure>
-            <button class="preview-btn" type="button" data-src="assets-overview/entwurf-2-desktop.jpg"
-              data-caption="Entwurf 2 – Desktop-Ansicht">
+            <button class="preview-btn" type="button" data-src="assets-overview/entwurf-2-desktop-scroll.jpg" data-mode="desktop" data-caption="Entwurf 2 – Ganzseitige Desktop-Ansicht">
               <img src="assets-overview/entwurf-2-desktop.jpg" alt="Desktop-Vorschau von Entwurf 2" loading="lazy">
             </button>
-            <figcaption>Desktop-Ansicht</figcaption>
+            <figcaption>Desktop-Ansicht (Klick zum Vergrößern)</figcaption>
           </figure>
           <figure class="preview-mobile">
-            <button class="preview-btn" type="button" data-src="assets-overview/entwurf-2-mobile.jpg"
-              data-caption="Entwurf 2 – Mobile-Ansicht">
+            <button class="preview-btn" type="button" data-src="assets-overview/entwurf-2-mobile-scroll.jpg" data-mode="mobile" data-caption="Entwurf 2 – Ganzseitige Mobile-Ansicht">
               <img src="assets-overview/entwurf-2-mobile.jpg" alt="Mobile-Vorschau von Entwurf 2" loading="lazy">
             </button>
-            <figcaption>Mobile-Ansicht</figcaption>
+            <figcaption>Mobile-Ansicht (Klick zum Vergrößern)</figcaption>
           </figure>
         </div>
       </section>
     </div>
   </main>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vollbildansicht">
-    <div class="lightbox__controls">
-      <button class="lightbox__btn" id="lightbox-zoom" type="button">Originalgröße</button>
-      <button class="lightbox__btn lightbox__close" type="button" aria-label="Vollbildansicht schließen">×</button>
-    </div>
-    <div class="lightbox__dialog">
-      <img class="lightbox__img" src="" alt="">
-      <p class="lightbox__caption"></p>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Ganzseitige Vorschau">
+    <div class="lightbox__panel">
+      <div class="lightbox__bar">
+        <p class="lightbox__caption"></p>
+        <div class="lightbox__controls">
+          <button class="lightbox__btn" id="lightbox-zoom" type="button">Originalgröße</button>
+          <button class="lightbox__btn lightbox__close" type="button" aria-label="Vorschau schließen">×</button>
+        </div>
+      </div>
+      <div class="lightbox__viewport">
+        <img class="lightbox__img" src="" alt="">
+      </div>
     </div>
   </div>
 
   <script>
     const lightbox = document.getElementById("lightbox");
+    const viewport = lightbox.querySelector(".lightbox__viewport");
     const lightboxImg = lightbox.querySelector(".lightbox__img");
     const lightboxCaption = lightbox.querySelector(".lightbox__caption");
     const zoomBtn = document.getElementById("lightbox-zoom");
@@ -508,11 +526,14 @@
       zoomBtn.textContent = zoomed ? "Einpassen" : "Originalgröße";
     }
 
-    function openLightbox(src, caption) {
+    function openLightbox(src, caption, mode) {
       setZoom(false);
+      lightbox.dataset.mode = mode || "desktop";
       lightboxImg.src = src;
       lightboxImg.alt = caption;
       lightboxCaption.textContent = caption;
+      viewport.scrollTop = 0;
+      viewport.scrollLeft = 0;
       lightbox.classList.add("is-open");
       document.body.style.overflow = "hidden";
       closeBtn.focus();
@@ -527,7 +548,7 @@
 
     document.querySelectorAll(".preview-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        openLightbox(btn.dataset.src, btn.dataset.caption);
+        openLightbox(btn.dataset.src, btn.dataset.caption, btn.dataset.mode);
       });
     });
 
@@ -553,7 +574,5 @@
       }
     });
   </script>
-
 </body>
-
 </html>
