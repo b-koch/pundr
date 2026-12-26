@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="de">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -150,7 +151,7 @@
       color: var(--text-muted);
     }
 
-    .note p + p {
+    .note p+p {
       margin-top: 0.5rem;
     }
 
@@ -253,11 +254,23 @@
       box-shadow: var(--shadow-sm);
     }
 
-    figure a {
+    .preview-btn {
+      appearance: none;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      width: 100%;
       display: block;
+      background: transparent;
+      cursor: zoom-in;
     }
 
-    figure img {
+    .preview-btn:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: -3px;
+    }
+
+    .preview-btn img {
       display: block;
       width: 100%;
       height: auto;
@@ -271,6 +284,99 @@
       background: var(--bg-surface);
     }
 
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(35, 26, 31, 0.92);
+      overflow: auto;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox.is-zoomed {
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 4rem 1rem 1.5rem;
+    }
+
+    .lightbox__dialog {
+      max-width: 100%;
+      max-height: 100%;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .lightbox__img {
+      max-width: 96vw;
+      max-height: 90vh;
+      width: auto;
+      height: auto;
+      border-radius: 0.35rem;
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-md);
+      cursor: zoom-in;
+    }
+
+    .lightbox.is-zoomed .lightbox__img {
+      max-width: none;
+      max-height: none;
+      cursor: zoom-out;
+    }
+
+    .lightbox__caption {
+      margin: 0;
+      color: #f8ecf2;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .lightbox__controls {
+      position: fixed;
+      top: 0.75rem;
+      right: 0.75rem;
+      z-index: 210;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .lightbox__btn {
+      height: 2.5rem;
+      padding: 0 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--brand-deep);
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .lightbox__close {
+      width: 2.5rem;
+      padding: 0;
+      font-size: 1.25rem;
+    }
+
+    .lightbox__btn:hover,
+    .lightbox__btn:focus-visible {
+      background: var(--bg-tint-fh);
+      outline: 3px solid var(--accent-kh-decor);
+      outline-offset: 2px;
+    }
+
+
     @media (max-width: 720px) {
       .previews {
         grid-template-columns: 1fr;
@@ -282,6 +388,7 @@
     }
   </style>
 </head>
+
 <body>
   <header class="topbar">
     <div class="topbar__inner">
@@ -302,8 +409,11 @@
 
     <aside class="note">
       <h2>Hinweise zu Bildern &amp; Anpassungen</h2>
-      <p>Beide Entwürfe können später problemlos mit weiteren Fotos – die aktuell noch nicht vorliegen – sowie mit Icons oder Symbolen ergänzt werden.</p>
-      <p>Sämtliche Inhalte, Farben und Gestaltungselemente lassen sich auf Wunsch anpassen. Es handelt sich ausdrücklich um einen ersten Eindruck und noch nicht um eine fertiggestellte Webseite.</p>
+      <p>Beide Entwürfe können später problemlos mit weiteren Fotos – die aktuell noch nicht vorliegen – sowie mit Icons
+        oder Symbolen ergänzt werden. So ließen sich zum Beispiel vereinzelte, bevorzugt aktuellere Bilder der Praxis
+        direkt in die Startseite integrieren, um den Auftritt freundlicher und einladender wirken zu lassen.</p>
+      <p>Sämtliche Inhalte, Farben und Gestaltungselemente lassen sich auf Wunsch anpassen. Es handelt sich ausdrücklich
+        um einen ersten Eindruck und noch nicht um eine fertiggestellte Webseite.</p>
     </aside>
 
     <div class="drafts">
@@ -316,19 +426,22 @@
           <a class="btn" href="https://b-koch.github.io/pundr/index-1.html">Entwurf 1 öffnen →</a>
         </div>
         <div class="draft__text">
-          <p>Bei diesem Entwurf stand zunächst die visuelle Gestaltung im Vordergrund. Ziel war es, einen konkreten ersten Eindruck zu vermitteln, wie Farben, Typografie und Flächen im fertigen Auftritt wirken könnten.</p>
+          <p>Bei diesem Entwurf stand zunächst die visuelle Gestaltung im Vordergrund. Ziel war es, einen konkreten
+            ersten Eindruck zu vermitteln, wie Farben, Typografie und Flächen im fertigen Auftritt wirken könnten.</p>
         </div>
         <div class="previews">
           <figure>
-            <a href="https://b-koch.github.io/pundr/index-1.html">
+            <button class="preview-btn" type="button" data-src="assets-overview/entwurf-1-desktop.jpg"
+              data-caption="Entwurf 1 – Desktop-Ansicht">
               <img src="assets-overview/entwurf-1-desktop.jpg" alt="Desktop-Vorschau von Entwurf 1" loading="lazy">
-            </a>
+            </button>
             <figcaption>Desktop-Ansicht</figcaption>
           </figure>
           <figure class="preview-mobile">
-            <a href="https://b-koch.github.io/pundr/index-1.html">
+            <button class="preview-btn" type="button" data-src="assets-overview/entwurf-1-mobile.jpg"
+              data-caption="Entwurf 1 – Mobile-Ansicht">
               <img src="assets-overview/entwurf-1-mobile.jpg" alt="Mobile-Vorschau von Entwurf 1" loading="lazy">
-            </a>
+            </button>
             <figcaption>Mobile-Ansicht</figcaption>
           </figure>
         </div>
@@ -343,25 +456,102 @@
           <a class="btn" href="https://b-koch.github.io/pundr-2/">Entwurf 2 öffnen →</a>
         </div>
         <div class="draft__text">
-          <p>Hier lag der Schwerpunkt auf der Informationsarchitektur: Gelangen Besucherinnen und Besucher schnell zu den wichtigsten Inhalten? Sind die Themen sauber auf einzelne Bereiche verteilt, statt alles auf einer Seite zu bündeln? Und werden die typischen Fragen beim ersten Besuch direkt beantwortet?</p>
-          <p>Die Optik stand dabei bewusst im Hintergrund und kann frei angepasst oder aus Entwurf 1 übernommen werden. Die abweichenden Farben, Formen und Layouts dienen lediglich dem besseren Vergleich und stellen keine Wertung dar.</p>
+          <p>Hier lag der Schwerpunkt auf der Informationsarchitektur: Gelangen Besucherinnen und Besucher schnell zu
+            den wichtigsten Inhalten? Sind die Themen sauber auf einzelne Bereiche verteilt, statt alles auf einer Seite
+            zu bündeln? Und werden die typischen Fragen beim ersten Besuch direkt beantwortet?</p>
+          <p>Die Optik stand dabei bewusst im Hintergrund und kann frei angepasst oder aus Entwurf 1 übernommen werden.
+            Die abweichenden Farben, Formen und Layouts dienen lediglich dem besseren Vergleich und stellen keine
+            Wertung dar.</p>
         </div>
         <div class="previews">
           <figure>
-            <a href="https://b-koch.github.io/pundr-2/">
+            <button class="preview-btn" type="button" data-src="assets-overview/entwurf-2-desktop.jpg"
+              data-caption="Entwurf 2 – Desktop-Ansicht">
               <img src="assets-overview/entwurf-2-desktop.jpg" alt="Desktop-Vorschau von Entwurf 2" loading="lazy">
-            </a>
+            </button>
             <figcaption>Desktop-Ansicht</figcaption>
           </figure>
           <figure class="preview-mobile">
-            <a href="https://b-koch.github.io/pundr-2/">
+            <button class="preview-btn" type="button" data-src="assets-overview/entwurf-2-mobile.jpg"
+              data-caption="Entwurf 2 – Mobile-Ansicht">
               <img src="assets-overview/entwurf-2-mobile.jpg" alt="Mobile-Vorschau von Entwurf 2" loading="lazy">
-            </a>
+            </button>
             <figcaption>Mobile-Ansicht</figcaption>
           </figure>
         </div>
       </section>
     </div>
   </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vollbildansicht">
+    <div class="lightbox__controls">
+      <button class="lightbox__btn" id="lightbox-zoom" type="button">Originalgröße</button>
+      <button class="lightbox__btn lightbox__close" type="button" aria-label="Vollbildansicht schließen">×</button>
+    </div>
+    <div class="lightbox__dialog">
+      <img class="lightbox__img" src="" alt="">
+      <p class="lightbox__caption"></p>
+    </div>
+  </div>
+
+  <script>
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = lightbox.querySelector(".lightbox__img");
+    const lightboxCaption = lightbox.querySelector(".lightbox__caption");
+    const zoomBtn = document.getElementById("lightbox-zoom");
+    const closeBtn = lightbox.querySelector(".lightbox__close");
+
+    function setZoom(zoomed) {
+      lightbox.classList.toggle("is-zoomed", zoomed);
+      zoomBtn.textContent = zoomed ? "Einpassen" : "Originalgröße";
+    }
+
+    function openLightbox(src, caption) {
+      setZoom(false);
+      lightboxImg.src = src;
+      lightboxImg.alt = caption;
+      lightboxCaption.textContent = caption;
+      lightbox.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+      closeBtn.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("is-open");
+      setZoom(false);
+      lightboxImg.src = "";
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll(".preview-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openLightbox(btn.dataset.src, btn.dataset.caption);
+      });
+    });
+
+    zoomBtn.addEventListener("click", () => {
+      setZoom(!lightbox.classList.contains("is-zoomed"));
+    });
+
+    lightboxImg.addEventListener("click", () => {
+      setZoom(!lightbox.classList.contains("is-zoomed"));
+    });
+
+    closeBtn.addEventListener("click", closeLightbox);
+
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && lightbox.classList.contains("is-open")) {
+        closeLightbox();
+      }
+    });
+  </script>
+
 </body>
+
 </html>
