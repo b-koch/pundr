@@ -3,15 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Webseitenentwürfe – Promny &amp; Reichenbach</title>
+  <title>Webseitenentwürfe – Praxis für Ergotherapie Promny &amp; Reichenbach</title>
   <style>
     :root {
       color-scheme: light;
       --bg-page: #faf8f9;
       --bg-surface: #ffffff;
+      --bg-subtle: #f3f0f1;
       --bg-tint-fh: #f7eef2;
+      --bg-tint-kh: #fbf4e2;
       --border: #d8cfd3;
       --border-fh: #d9b6c6;
+      --border-kh: #e4c986;
       --text: #231a1f;
       --text-muted: #594b53;
       --brand: #660033;
@@ -19,8 +22,12 @@
       --cta-bg: #660033;
       --cta-bg-hover: #460022;
       --cta-text: #ffffff;
+      --accent-fh: #a31e65;
+      --accent-fh-decor: #ce6297;
+      --accent-kh-text: #744d00;
       --accent-kh-decor: #efb30e;
       --focus-ring: #a31e65;
+      --shadow-sm: 0 1px 2px rgba(70, 0, 34, 0.05), 0 1px 3px rgba(35, 26, 31, 0.04);
       --shadow-md: 0 6px 18px rgba(70, 0, 34, 0.07), 0 2px 6px rgba(35, 26, 31, 0.04);
     }
 
@@ -28,85 +35,333 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 2rem 1rem;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background: var(--bg-page);
       color: var(--text);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
-    main {
-      width: min(100%, 420px);
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--accent-kh-decor);
-      border-radius: 1rem;
-      padding: 2rem;
-      box-shadow: var(--shadow-md);
+    .topbar {
+      background: var(--brand-deep);
+      color: #f8ecf2;
+      font-size: 0.85rem;
+    }
+
+    .topbar__inner {
+      width: min(100% - 2rem, 1120px);
+      margin-inline: auto;
+      padding: 0.55rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.35rem 1.5rem;
+    }
+
+    .accent-bar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--brand) 0%, var(--accent-fh) 42%, var(--accent-fh-decor) 68%, var(--accent-kh-decor) 100%);
+    }
+
+    .container {
+      width: min(100% - 2rem, 1120px);
+      margin-inline: auto;
+      padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(3rem, 6vw, 4.5rem);
+    }
+
+    .hero {
+      max-width: 72ch;
+      margin-bottom: 1.75rem;
     }
 
     h1 {
-      margin: 0 0 0.35rem;
+      margin: 0 0 1.25rem;
+      font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--brand-deep);
+    }
+
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .jump-nav a {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-fh);
+      color: var(--brand);
+      box-shadow: var(--shadow-sm);
+      transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .jump-nav a:hover,
+    .jump-nav a:focus-visible {
+      background: var(--bg-tint-fh);
+      border-color: var(--accent-fh);
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .jump-nav a.jump-nav__two {
+      background: var(--bg-tint-kh);
+      border-color: var(--border-kh);
+      color: var(--accent-kh-text);
+    }
+
+    .jump-nav a.jump-nav__two:hover,
+    .jump-nav a.jump-nav__two:focus-visible {
+      background: #f6e7c3;
+      border-color: var(--accent-kh-text);
+    }
+
+    .note {
+      margin-bottom: 2rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--brand);
+      border-radius: 0.75rem;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .note h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1rem;
+      color: var(--brand-deep);
+    }
+
+    .note p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+    }
+
+    .note p + p {
+      margin-top: 0.5rem;
+    }
+
+    .drafts {
+      display: grid;
+      gap: 2rem;
+    }
+
+    .draft {
+      scroll-margin-top: 1.5rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent-fh);
+      border-radius: 1rem;
+      padding: clamp(1.25rem, 3vw, 2rem);
+      box-shadow: var(--shadow-md);
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .draft--two {
+      border-top-color: var(--accent-kh-decor);
+    }
+
+    .draft__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem 1.5rem;
+    }
+
+    .draft__eyebrow {
+      margin: 0 0 0.25rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-fh);
+    }
+
+    .draft--two .draft__eyebrow {
+      color: var(--accent-kh-text);
+    }
+
+    .draft h2 {
+      margin: 0;
       font-size: 1.5rem;
       color: var(--brand-deep);
     }
 
-    p {
-      margin: 0 0 1.5rem;
-      color: var(--text-muted);
-      font-size: 0.9375rem;
-    }
-
-    nav {
+    .draft__text {
+      max-width: 68ch;
       display: grid;
-      gap: 0.75rem;
+      gap: 0.65rem;
     }
 
-    a {
-      display: block;
-      padding: 0.85rem 1.25rem;
+    .draft__text p {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.4rem;
       border-radius: 999px;
       background: var(--cta-bg);
       color: var(--cta-text);
       text-decoration: none;
       font-weight: 600;
-      text-align: center;
-      transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+      font-size: 0.9375rem;
+      white-space: nowrap;
+      transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    a:hover,
-    a:focus-visible {
+    .btn:hover,
+    .btn:focus-visible {
       background: var(--cta-bg-hover);
+      transform: translateY(-1px);
       outline: 3px solid var(--focus-ring);
       outline-offset: 2px;
     }
 
-    a.alt {
-      background: var(--bg-tint-fh);
-      color: var(--brand);
-      border: 1px solid var(--border-fh);
+    .previews {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+      gap: 1rem;
+      align-items: start;
     }
 
-    a.alt:hover,
-    a.alt:focus-visible {
-      background: var(--border-fh);
-      color: var(--brand-deep);
+    figure {
+      margin: 0;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    figure a {
+      display: block;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    figcaption {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--bg-surface);
+    }
+
+    @media (max-width: 720px) {
+      .previews {
+        grid-template-columns: 1fr;
+      }
+
+      .preview-mobile {
+        max-width: 300px;
+      }
     }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Promny &amp; Reichenbach</h1>
-    <p>Übersicht der Webseitenentwürfe</p>
-    <nav aria-label="Webseitenentwürfe">
-      <a class="alt" href="https://b-koch.github.io/pundr/index-1.html">Entwurf 1</a>
-      <a href="https://b-koch.github.io/pundr-2/">Entwurf 2</a>
-    </nav>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <span>Praxis für Ergotherapie Promny &amp; Reichenbach</span>
+      <span>Konzeptübersicht · Erste Entwürfe</span>
+    </div>
+  </header>
+  <div class="accent-bar"></div>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Webseitenentwürfe für Promny &amp; Reichenbach</h1>
+      <nav class="jump-nav" aria-label="Entwürfe">
+        <a href="#entwurf-1">Entwurf 1 (Gestaltung) ↓</a>
+        <a class="jump-nav__two" href="#entwurf-2">Entwurf 2 (Struktur) ↓</a>
+      </nav>
+    </section>
+
+    <aside class="note">
+      <h2>Hinweise zu Bildern &amp; Anpassungen</h2>
+      <p>Beide Entwürfe können später problemlos mit weiteren Fotos – die aktuell noch nicht vorliegen – sowie mit Icons oder Symbolen ergänzt werden.</p>
+      <p>Sämtliche Inhalte, Farben und Gestaltungselemente lassen sich auf Wunsch anpassen. Es handelt sich ausdrücklich um einen ersten Eindruck und noch nicht um eine fertiggestellte Webseite.</p>
+    </aside>
+
+    <div class="drafts">
+      <section class="draft" id="entwurf-1">
+        <div class="draft__head">
+          <div>
+            <p class="draft__eyebrow">Fokus: Gestaltung</p>
+            <h2>Entwurf 1</h2>
+          </div>
+          <a class="btn" href="https://b-koch.github.io/pundr/index-1.html">Entwurf 1 öffnen →</a>
+        </div>
+        <div class="draft__text">
+          <p>Bei diesem Entwurf stand zunächst die visuelle Gestaltung im Vordergrund. Ziel war es, einen konkreten ersten Eindruck zu vermitteln, wie Farben, Typografie und Flächen im fertigen Auftritt wirken könnten.</p>
+        </div>
+        <div class="previews">
+          <figure>
+            <a href="https://b-koch.github.io/pundr/index-1.html">
+              <img src="assets-overview/entwurf-1-desktop.jpg" alt="Desktop-Vorschau von Entwurf 1" loading="lazy">
+            </a>
+            <figcaption>Desktop-Ansicht</figcaption>
+          </figure>
+          <figure class="preview-mobile">
+            <a href="https://b-koch.github.io/pundr/index-1.html">
+              <img src="assets-overview/entwurf-1-mobile.jpg" alt="Mobile-Vorschau von Entwurf 1" loading="lazy">
+            </a>
+            <figcaption>Mobile-Ansicht</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="draft draft--two" id="entwurf-2">
+        <div class="draft__head">
+          <div>
+            <p class="draft__eyebrow">Fokus: Struktur &amp; Orientierung</p>
+            <h2>Entwurf 2</h2>
+          </div>
+          <a class="btn" href="https://b-koch.github.io/pundr-2/">Entwurf 2 öffnen →</a>
+        </div>
+        <div class="draft__text">
+          <p>Hier lag der Schwerpunkt auf der Informationsarchitektur: Gelangen Besucherinnen und Besucher schnell zu den wichtigsten Inhalten? Sind die Themen sauber auf einzelne Bereiche verteilt, statt alles auf einer Seite zu bündeln? Und werden die typischen Fragen beim ersten Besuch direkt beantwortet?</p>
+          <p>Die Optik stand dabei bewusst im Hintergrund und kann frei angepasst oder aus Entwurf 1 übernommen werden. Die abweichenden Farben, Formen und Layouts dienen lediglich dem besseren Vergleich und stellen keine Wertung dar.</p>
+        </div>
+        <div class="previews">
+          <figure>
+            <a href="https://b-koch.github.io/pundr-2/">
+              <img src="assets-overview/entwurf-2-desktop.jpg" alt="Desktop-Vorschau von Entwurf 2" loading="lazy">
+            </a>
+            <figcaption>Desktop-Ansicht</figcaption>
+          </figure>
+          <figure class="preview-mobile">
+            <a href="https://b-koch.github.io/pundr-2/">
+              <img src="assets-overview/entwurf-2-mobile.jpg" alt="Mobile-Vorschau von Entwurf 2" loading="lazy">
+            </a>
+            <figcaption>Mobile-Ansicht</figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
   </main>
 </body>
 </html>
