@@ -142,17 +142,9 @@
     }
   });
 
-  // Filter für Gruppentherapie (synchronisiert Karten & Wochenplan)
-  let activeLoc = 'alle';
-  let activeDay = 'alle';
-
-  const groupCards = Array.from(document.querySelectorAll('[data-group-card]'));
-  const scheduleRows = Array.from(document.querySelectorAll('[data-schedule-row]'));
-  const scheduleWrap = document.querySelector('.schedule-wrap');
+  // Mobile Tages-Karten für den Wochenplan aus der Tabelle erzeugen
+  const scheduleRows = Array.from(document.querySelectorAll('.schedule-table tbody tr'));
   const scheduleDays = document.querySelector('[data-schedule-days]');
-  const emptyCards = document.querySelector('[data-empty-groups]');
-  const emptyTable = document.querySelector('[data-empty-table]');
-  const filterCount = document.querySelector('[data-filter-count]');
 
   function formatShortLocation(raw) {
     // "Friedrichshain · Bänschstr. 42, 10247 Berlin" -> "Bänschstr. 42, Friedrichshain"
@@ -231,66 +223,7 @@
     });
   }
 
-  function applyGroupFilters() {
-    let visibleCards = 0;
-    groupCards.forEach(card => {
-      const slots = Array.from(card.querySelectorAll('[data-slot]'));
-      let cardHasMatch = false;
-      slots.forEach(slot => {
-        const sLoc = slot.getAttribute('data-loc');
-        const sDay = slot.getAttribute('data-day');
-        const match = (activeLoc === 'alle' || sLoc === activeLoc) &&
-                      (activeDay === 'alle' || sDay === activeDay);
-        slot.classList.toggle('is-dimmed', !match);
-        if (match) cardHasMatch = true;
-      });
-      card.classList.toggle('is-hidden', !cardHasMatch);
-      if (cardHasMatch) visibleCards++;
-    });
-
-    const matchingRows = [];
-    scheduleRows.forEach(row => {
-      const rLoc = row.getAttribute('data-loc');
-      const rDay = row.getAttribute('data-day');
-      const match = (activeLoc === 'alle' || rLoc === activeLoc) &&
-                    (activeDay === 'alle' || rDay === activeDay);
-      row.classList.toggle('is-hidden', !match);
-      if (match) matchingRows.push(row);
-    });
-
-    const visibleRows = matchingRows.length;
-
-    // Variante A: Kompakten Wochenplan bei einzelnem Wochentag ausblenden
-    if (scheduleWrap) {
-      scheduleWrap.hidden = activeDay !== 'alle';
-    }
-
-    renderMobileDayCards(matchingRows);
-
-    if (emptyCards) emptyCards.classList.toggle('is-visible', visibleCards === 0);
-    if (emptyTable) emptyTable.classList.toggle('is-visible', visibleRows === 0);
-    if (filterCount) {
-      filterCount.textContent = visibleRows === 1 ? '1 Termin angezeigt' : `${visibleRows} Termine angezeigt`;
-    }
-  }
-
-  document.querySelectorAll('[data-filter-loc]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      activeLoc = btn.getAttribute('data-filter-loc');
-      document.querySelectorAll('[data-filter-loc]').forEach(b => b.classList.toggle('is-active', b === btn));
-      applyGroupFilters();
-    });
-  });
-
-  document.querySelectorAll('[data-filter-day]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      activeDay = btn.getAttribute('data-filter-day');
-      document.querySelectorAll('[data-filter-day]').forEach(b => b.classList.toggle('is-active', b === btn));
-      applyGroupFilters();
-    });
-  });
-
-  applyGroupFilters();
+  renderMobileDayCards(scheduleRows);
 
   // Schlanke native Lightbox für Praxisbilder & Lagepläne
   const lightbox = document.querySelector('[data-lightbox]');

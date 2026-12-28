@@ -697,58 +697,6 @@ h3 {
   color: var(--ink-muted);
 }
 
-.filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 20px;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 14px 16px;
-  margin-bottom: 1.4rem;
-}
-
-.filter-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.filter-group__label {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--ink-muted);
-  margin-right: 4px;
-}
-
-.filter-btn {
-  appearance: none;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-page);
-  color: var(--ink-soft);
-  font: inherit;
-  font-size: 0.86rem;
-  font-weight: 600;
-  padding: 6px 13px;
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.filter-btn:hover {
-  border-color: var(--berry);
-  color: var(--bordeaux);
-}
-
-.filter-btn.is-active {
-  background: var(--bordeaux);
-  border-color: var(--bordeaux);
-  color: #fff;
-}
-
 .groups-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -771,10 +719,6 @@ h3 {
 .group-card:hover {
   border-color: var(--berry);
   box-shadow: var(--shadow-sm);
-}
-
-.group-card.is-hidden {
-  display: none;
 }
 
 .group-card__head {
@@ -852,10 +796,6 @@ h3 {
   font-size: 0.88rem;
 }
 
-.slot-item.is-dimmed {
-  opacity: 0.35;
-}
-
 .slot-item__time {
   font-weight: 700;
   color: var(--plum-deep);
@@ -872,10 +812,6 @@ h3 {
   border-radius: var(--radius-md);
   padding: 20px;
   box-shadow: var(--shadow-xs);
-}
-
-.schedule-wrap[hidden] {
-  display: none;
 }
 
 .schedule-wrap__head {
@@ -924,10 +860,6 @@ h3 {
   border-bottom: none;
 }
 
-.schedule-table tr.is-hidden {
-  display: none;
-}
-
 .schedule-table tbody tr:hover {
   background: var(--bg-tint-rose);
 }
@@ -935,21 +867,6 @@ h3 {
 /* Desktop: mobile Tages-Karten ausblenden */
 .schedule-days {
   display: none;
-}
-
-.empty-state {
-  display: none;
-  padding: 18px;
-  text-align: center;
-  color: var(--ink-muted);
-  background: var(--bg-page);
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--radius-sm);
-  margin-top: 10px;
-}
-
-.empty-state.is-visible {
-  display: block;
 }
 
 .notice-bar {
@@ -1960,7 +1877,7 @@ h3 {
 
 /* Druckansicht für Praxis-Aushang (Gruppenübersicht) */
 @media print {
-  .topbar, .site-header, .filter-bar, .gallery-grid, .cta-band, .lightbox {
+  .topbar, .site-header, .gallery-grid, .cta-band, .lightbox {
     display: none !important;
   }
   body {
