@@ -3,608 +3,199 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Webseitenentwürfe – Praxis für Ergotherapie Promny &amp; Reichenbach</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --bg-page: #faf8f9;
-      --bg-surface: #ffffff;
-      --bg-subtle: #f3f0f1;
-      --bg-tint-fh: #f7eef2;
-      --bg-tint-kh: #fbf4e2;
-      --border: #d8cfd3;
-      --border-fh: #d9b6c6;
-      --border-kh: #e4c986;
-      --text: #231a1f;
-      --text-muted: #594b53;
-      --brand: #660033;
-      --brand-deep: #460022;
-      --cta-bg: #660033;
-      --cta-bg-hover: #460022;
-      --cta-text: #ffffff;
-      --accent-fh: #a31e65;
-      --accent-fh-decor: #ce6297;
-      --accent-kh-text: #744d00;
-      --accent-kh-decor: #efb30e;
-      --focus-ring: #a31e65;
-      --shadow-sm: 0 1px 2px rgba(70, 0, 34, 0.05), 0 1px 3px rgba(35, 26, 31, 0.04);
-      --shadow-md: 0 6px 18px rgba(70, 0, 34, 0.07), 0 2px 6px rgba(35, 26, 31, 0.04);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg-page);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .topbar {
-      background: var(--brand-deep);
-      color: #f8ecf2;
-      font-size: 0.85rem;
-    }
-
-    .topbar__inner {
-      width: min(100% - 2rem, 1120px);
-      margin-inline: auto;
-      padding: 0.55rem 0;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.35rem 1.5rem;
-    }
-
-    .accent-bar {
-      height: 4px;
-      background: linear-gradient(90deg, var(--brand) 0%, var(--accent-fh) 42%, var(--accent-fh-decor) 68%, var(--accent-kh-decor) 100%);
-    }
-
-    .container {
-      width: min(100% - 2rem, 1120px);
-      margin-inline: auto;
-      padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(3rem, 6vw, 4.5rem);
-    }
-
-    .hero {
-      max-width: 72ch;
-      margin-bottom: 1.75rem;
-    }
-
-    h1 {
-      margin: 0 0 1.25rem;
-      font-size: clamp(1.85rem, 3.8vw, 2.75rem);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      color: var(--brand-deep);
-    }
-
-    .jump-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-    }
-
-    .jump-nav a {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.45rem 0.95rem;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-fh);
-      color: var(--brand);
-      box-shadow: var(--shadow-sm);
-      transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .jump-nav a:hover,
-    .jump-nav a:focus-visible {
-      background: var(--bg-tint-fh);
-      border-color: var(--accent-fh);
-      outline: 3px solid var(--focus-ring);
-      outline-offset: 2px;
-    }
-
-    .jump-nav a.jump-nav__two {
-      background: var(--bg-tint-kh);
-      border-color: var(--border-kh);
-      color: var(--accent-kh-text);
-    }
-
-    .jump-nav a.jump-nav__two:hover,
-    .jump-nav a.jump-nav__two:focus-visible {
-      background: #f6e7c3;
-      border-color: var(--accent-kh-text);
-    }
-
-    .note {
-      margin-bottom: 2rem;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--brand);
-      border-radius: 0.75rem;
-      padding: 1.25rem 1.5rem;
-    }
-
-    .note h2 {
-      margin: 0 0 0.5rem;
-      font-size: 1rem;
-      color: var(--brand-deep);
-    }
-
-    .note p {
-      margin: 0;
-      font-size: 0.9375rem;
-      color: var(--text-muted);
-    }
-
-    .note p + p {
-      margin-top: 0.5rem;
-    }
-
-    .drafts {
-      display: grid;
-      gap: 2rem;
-    }
-
-    .draft {
-      scroll-margin-top: 1.5rem;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--accent-fh);
-      border-radius: 1rem;
-      padding: clamp(1.25rem, 3vw, 2rem);
-      box-shadow: var(--shadow-md);
-      display: grid;
-      gap: 1.5rem;
-    }
-
-    .draft--two {
-      border-top-color: var(--accent-kh-decor);
-    }
-
-    .draft__head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem 1.5rem;
-    }
-
-    .draft__eyebrow {
-      margin: 0 0 0.25rem;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent-fh);
-    }
-
-    .draft--two .draft__eyebrow {
-      color: var(--accent-kh-text);
-    }
-
-    .draft h2 {
-      margin: 0;
-      font-size: 1.5rem;
-      color: var(--brand-deep);
-    }
-
-    .draft__text {
-      max-width: 68ch;
-      display: grid;
-      gap: 0.65rem;
-    }
-
-    .draft__text p {
-      margin: 0;
-      font-size: 0.96rem;
-      color: var(--text);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.75rem 1.4rem;
-      border-radius: 999px;
-      background: var(--cta-bg);
-      color: var(--cta-text);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9375rem;
-      white-space: nowrap;
-      transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .btn:hover,
-    .btn:focus-visible {
-      background: var(--cta-bg-hover);
-      transform: translateY(-1px);
-      outline: 3px solid var(--focus-ring);
-      outline-offset: 2px;
-    }
-
-    .previews {
-      display: grid;
-      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
-      gap: 1rem;
-      align-items: start;
-    }
-
-    figure {
-      margin: 0;
-      background: var(--bg-page);
-      border: 1px solid var(--border);
-      border-radius: 0.75rem;
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .preview-btn {
-      appearance: none;
-      border: 0;
-      padding: 0;
-      margin: 0;
-      width: 100%;
-      display: block;
-      background: transparent;
-      cursor: zoom-in;
-    }
-
-    .preview-btn:focus-visible {
-      outline: 3px solid var(--focus-ring);
-      outline-offset: -3px;
-    }
-
-    .preview-btn img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    figcaption {
-      padding: 0.5rem 0.75rem;
-      font-size: 0.8125rem;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border);
-      background: var(--bg-surface);
-    }
-
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      background: rgba(35, 26, 31, 0.86);
-    }
-
-    .lightbox.is-open {
-      display: flex;
-    }
-
-    .lightbox__panel {
-      width: min(1160px, 100%);
-      height: min(94dvh, 980px);
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 1rem;
-      box-shadow: var(--shadow-md);
-      display: grid;
-      grid-template-rows: auto minmax(0, 1fr);
-      overflow: hidden;
-    }
-
-    .lightbox__bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem 1rem;
-      padding: 0.75rem 1rem;
-      background: var(--bg-subtle);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .lightbox__caption {
-      margin: 0;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--brand-deep);
-    }
-
-    .lightbox__controls {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .lightbox__btn {
-      height: 2.25rem;
-      padding: 0 0.85rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-surface);
-      color: var(--brand-deep);
-      font: inherit;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .lightbox__close {
-      width: 2.25rem;
-      padding: 0;
-      font-size: 1.2rem;
-      line-height: 1;
-    }
-
-    .lightbox__btn:hover,
-    .lightbox__btn:focus-visible {
-      background: var(--bg-tint-fh);
-      outline: 3px solid var(--focus-ring);
-      outline-offset: 2px;
-    }
-
-    .lightbox__viewport {
-      overflow: auto;
-      background: var(--bg-page);
-      padding: 1rem;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-    }
-
-    .lightbox__img {
-      display: block;
-      width: 100%;
-      max-width: 1080px;
-      height: auto;
-      border: 1px solid var(--border);
-      border-radius: 0.5rem;
-      background: var(--bg-surface);
-      box-shadow: var(--shadow-sm);
-      cursor: zoom-in;
-    }
-
-    .lightbox[data-mode="mobile"] .lightbox__img {
-      max-width: 440px;
-    }
-
-    .lightbox.is-zoomed .lightbox__viewport {
-      justify-content: flex-start;
-    }
-
-    .lightbox.is-zoomed .lightbox__img,
-    .lightbox[data-mode="mobile"].is-zoomed .lightbox__img {
-      width: auto;
-      max-width: none;
-      cursor: zoom-out;
-    }
-
-    @media (max-width: 720px) {
-      .previews {
-        grid-template-columns: 1fr;
-      }
-
-      .preview-mobile {
-        max-width: 300px;
-      }
-
-      .lightbox {
-        padding: 0.5rem;
-      }
-
-      .lightbox__panel {
-        height: 96dvh;
-      }
-    }
-  </style>
+  <meta name="robots" content="noindex, nofollow">
+  <title>Website-Entwurf – Praxis für Ergotherapie Promny &amp; Reichenbach</title>
+  <meta name="description" content="Visuelle Vorstellung des neuen Webdesigns für die Praxis für Ergotherapie Promny &amp; Reichenbach in Desktop- und Mobilansicht – inklusive Demo- und Admin-Zugang.">
+  <link rel="icon" href="./assets/logo-192.png" type="image/png">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar__inner">
-      <span>Praxis für Ergotherapie Promny &amp; Reichenbach</span>
-      <span>Konzeptübersicht · Erste Entwürfe</span>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#oben">
+        <img class="brand__logo" src="./assets/logo-192.png" alt="" width="42" height="42">
+        <span class="brand__text">
+          <span class="brand__name">Promny &amp; Reichenbach</span>
+          <span class="brand__sub">Website-Entwurf · Design-Vorschau</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Seitennavigation">
+        <a href="#ansichten">Desktop &amp; Mobil</a>
+        <a href="#ausprobieren">Demo &amp; Admin</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--primary btn--sm" href="https://bkoch.uber.space/pundr/" target="_blank" rel="noopener noreferrer">
+          Demo öffnen
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
     </div>
   </header>
-  <div class="accent-bar"></div>
 
-  <main class="container">
-    <section class="hero">
-      <h1>Webseitenentwürfe für Promny &amp; Reichenbach</h1>
-      <nav class="jump-nav" aria-label="Entwürfe">
-        <a href="#entwurf-2b">Entwurf 2B (Struktur 2 + Optik 1) ↓</a>
-        <a href="#entwurf-2a">Entwurf 2A (Struktur) ↓</a>
-        <a href="#entwurf-1">Entwurf 1 (Gestaltung) ↓</a>
-      </nav>
+  <main id="inhalt">
+    <!-- Hero -->
+    <section class="hero" id="oben">
+      <div class="container hero__inner">
+        <p class="eyebrow">Design-Vorstellung · Desktop &amp; Mobil</p>
+        <h1>Ein Webdesign-Vorschlag für Promny &amp; Reichenbach</h1>
+        <div class="cluster hero__actions">
+          <a class="btn btn--primary" href="https://bkoch.uber.space/pundr/" target="_blank" rel="noopener noreferrer">
+            Live-Demo ansehen <span aria-hidden="true">↗</span>
+          </a>
+          <a class="btn btn--secondary" href="#admin">
+            Admin-Bereich testen <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
     </section>
 
-    <aside class="note">
-      <h2>Hinweise zu Bildern &amp; Anpassungen</h2>
-      <p>Alle Entwürfe können später problemlos mit weiteren Fotos – die aktuell noch nicht vorliegen – sowie mit Icons oder Symbolen ergänzt werden. So ließen sich zum Beispiel vereinzelte, bevorzugt aktuellere Bilder der Praxis direkt in die Startseite integrieren, um den Auftritt freundlicher und einladender wirken zu lassen.</p>
-      <p>Sämtliche Inhalte, Farben und Gestaltungselemente lassen sich auf Wunsch anpassen. Es handelt sich ausdrücklich um einen ersten Eindruck und noch nicht um eine fertiggestellte Webseite.</p>
-    </aside>
+    <!-- Desktop & Mobile Preview -->
+    <section class="section" id="ansichten">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Visueller Rundgang</p>
+          <h2>Desktop- und Mobilansicht im direkten Vergleich</h2>
+        </div>
 
-    <div class="drafts">
-      <section class="draft" id="entwurf-2b">
-        <div class="draft__head">
-          <div>
-            <p class="draft__eyebrow">Struktur 2A + veränderteOptik aus Entwurf 1</p>
-            <h2>Entwurf 2B</h2>
-          </div>
-          <a class="btn" href="https://bkoch.uber.space/pundr/admin" target="_blank" rel="noopener noreferrer">Entwurf 2B Adminbereich  öffnen →</a>
-          <a class="btn" href="https://bkoch.uber.space/pundr/" target="_blank" rel="noopener noreferrer">Entwurf 2B öffnen →</a>
-        </div>
-        <div class="draft__text">
-          <h2>Login für Adminbereich:</h2>
-          <p><strong>Benutzername</strong>: pundr</p>
-          <p><strong>"Passwort vergessen?" E-Mail</strong>: ergo.pundr@gmail.com</p>
-          <p>Dieser Entwurf kombiniert die Informationsarchitektur und Seitenaufteilung aus Entwurf 2A mit Optik und Farben, die auf Entwurf 1 basieren.</p>
-        </div>
-        <div class="previews">
-          <figure>
-            <button class="preview-btn" type="button" data-src="assets-overview/entwurf-2b-desktop-scroll.jpg" data-mode="desktop" data-caption="Entwurf 2B – Ganzseitige Desktop-Ansicht">
-              <img src="assets-overview/entwurf-2b-desktop.jpg" alt="Desktop-Vorschau von Entwurf 2B" loading="lazy">
+        <div class="shot-pair">
+          <figure class="shot-frame">
+            <figcaption class="shot-frame__label">Desktop</figcaption>
+            <button class="shot-trigger" type="button" data-lightbox-src="./assets/screenshots/desktop-home-full.png" data-lightbox-caption="Startseite – Desktop-Ansicht (komplette Seite, scrollbar)">
+              <img src="./assets/screenshots/desktop-home.png" alt="Desktop-Ansicht der Startseite" width="1440" height="900">
+              <span class="shot-zoom">Vollbild</span>
             </button>
-            <figcaption>Desktop-Ansicht (Klick zum Vergrößern)</figcaption>
           </figure>
-          <figure class="preview-mobile">
-            <button class="preview-btn" type="button" data-src="assets-overview/entwurf-2b-mobile-scroll.jpg" data-mode="mobile" data-caption="Entwurf 2B – Ganzseitige Mobile-Ansicht">
-              <img src="assets-overview/entwurf-2b-mobile.jpg" alt="Mobile-Vorschau von Entwurf 2B" loading="lazy">
+          <figure class="shot-frame shot-frame--mobile">
+            <figcaption class="shot-frame__label">Mobil</figcaption>
+            <button class="shot-trigger" type="button" data-lightbox-src="./assets/screenshots/mobile-home-full.png" data-lightbox-caption="Startseite – Mobilansicht (komplette Seite, scrollbar)">
+              <img src="./assets/screenshots/mobile-home.png" alt="Mobilansicht der Startseite" width="390" height="844">
+              <span class="shot-zoom">Vollbild</span>
             </button>
-            <figcaption>Mobile-Ansicht (Klick zum Vergrößern)</figcaption>
           </figure>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="draft draft--two" id="entwurf-2a">
-        <div class="draft__head">
-          <div>
-            <p class="draft__eyebrow">Fokus: Struktur &amp; Orientierung</p>
-            <h2>Entwurf 2A</h2>
-          </div>
-          <a class="btn" href="https://b-koch.github.io/pundr-2/" target="_blank" rel="noopener noreferrer">Entwurf 2A öffnen →</a>
+    <!-- Demo & Admin Access -->
+    <section class="section section--subtle" id="ausprobieren">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Selbst testen</p>
+          <h2>Demo-Website &amp; Admin-Bereich ausprobieren</h2>
+          <p class="lead">
+            Beide Bereiche stehen zum Ausprobieren bereit – am besten einmal am
+            Computer und einmal am Smartphone öffnen.
+          </p>
         </div>
-        <div class="draft__text">
-          <p>Hier lag der Schwerpunkt auf der Informationsarchitektur: Gelangen Besucherinnen und Besucher schnell zu den wichtigsten Inhalten? Sind die Themen sauber auf einzelne Bereiche verteilt, statt alles auf einer Seite zu bündeln? Und werden die typischen Fragen beim ersten Besuch direkt beantwortet?</p>
-          <p>Die Optik stand dabei bewusst im Hintergrund und kann frei angepasst oder aus Entwurf 1 übernommen werden. Die abweichenden Farben, Formen und Layouts dienen lediglich dem besseren Vergleich und stellen keine Wertung dar.</p>
-        </div>
-        <div class="previews">
-          <figure>
-            <button class="preview-btn" type="button" data-src="assets-overview/entwurf-2-desktop-scroll.jpg" data-mode="desktop" data-caption="Entwurf 2A – Ganzseitige Desktop-Ansicht">
-              <img src="assets-overview/entwurf-2-desktop.jpg" alt="Desktop-Vorschau von Entwurf 2A" loading="lazy">
-            </button>
-            <figcaption>Desktop-Ansicht (Klick zum Vergrößern)</figcaption>
-          </figure>
-          <figure class="preview-mobile">
-            <button class="preview-btn" type="button" data-src="assets-overview/entwurf-2-mobile-scroll.jpg" data-mode="mobile" data-caption="Entwurf 2A – Ganzseitige Mobile-Ansicht">
-              <img src="assets-overview/entwurf-2-mobile.jpg" alt="Mobile-Vorschau von Entwurf 2A" loading="lazy">
-            </button>
-            <figcaption>Mobile-Ansicht (Klick zum Vergrößern)</figcaption>
-          </figure>
-        </div>
-      </section>
 
-      <section class="draft" id="entwurf-1">
-        <div class="draft__head">
-          <div>
-            <p class="draft__eyebrow">Fokus: Gestaltung</p>
-            <h2>Entwurf 1</h2>
-          </div>
-          <a class="btn" href="https://b-koch.github.io/pundr/index-1.html" target="_blank" rel="noopener noreferrer">Entwurf 1 öffnen →</a>
+        <div class="grid-2">
+          <article class="action-card">
+            <p class="card-label">Öffentliche Ansicht</p>
+            <h3>Website-Demo testen</h3>
+            <p class="muted">
+              Die Website ist voll funktionsfähig. Inhalte, Texte und Bilder sind einfach über einen Adminbereich änderbar.
+            </p>
+            <p class="muted">
+              Inhalte sind an vielen Stellen noch Platzhalter oder wurden direkt von der aktuellen Website (ergo-friedrichshain.de) übernommen.
+            </p>
+            <p class="muted">
+              Es ging erstmal darum ein stimmiges Design zu entwickeln und Beispielinhalte für die einzelnen Bereiche zu haben, damit diese nicht kahl aussehen.
+            </p>
+            <p class="muted">
+              <strong>Alles</strong> kann auf Wunsch angepasst werden.
+            </p>
+            <div class="action-card__footer">
+              <a class="btn btn--primary" href="https://bkoch.uber.space/pundr/" target="_blank" rel="noopener noreferrer">
+                Demo-Website öffnen <span aria-hidden="true">↗</span>
+              </a>
+              <p class="xs muted url-hint">https://bkoch.uber.space/pundr/</p>
+            </div>
+          </article>
+
+          <article class="action-card action-card--admin" id="admin">
+            <p class="card-label">Redaktions- &amp; Pflegebereich</p>
+            <h3>Admin-Bereich testen</h3>
+            <p class="muted">
+              Im Admin-Bereich können Inhalte, Gruppen, Teammitglieder und
+              Status-Hinweise der Website bearbeitet werden.
+            </p>
+            <p class="muted">
+              Informationen, die sich generell nicht ändern, können im Bereich "Seiten" angepasst werden.
+            </p>
+            <p class="muted">
+              Informationen, die sich im laufenden Betrieb ändern können – z.B. Teammitglider, Stellenangebote, Gruppenangebote, etc. - können unter Aktuelles & Status und den Menüeinträgen darunter geändert werden.
+            </p>
+            <p class="muted">
+              Der Admin-Bereich ist voll funktionsfähig, kann aber auf Wunsch angepasst werden.
+            </p>
+
+            <div class="login-note" role="note" aria-label="Anmeldehinweis für den Admin-Bereich">
+              <p class="login-note__title">So erhalten Sie den Zugang</p>
+              <dl class="cred-list">
+                <div class="cred-row">
+                  <dt>Benutzername</dt>
+                  <dd>
+                    <code>pundr</code>
+                    <button class="copy-btn" type="button" data-copy="pundr">Kopieren</button>
+                  </dd>
+                </div>
+                <div class="cred-row">
+                  <dt>E-Mail für Passwort</dt>
+                  <dd>
+                    <code>ergo.pundr@gmail.com</code>
+                    <button class="copy-btn" type="button" data-copy="ergo.pundr@gmail.com">Kopieren</button>
+                  </dd>
+                </div>
+              </dl>
+              <p class="small">
+                Klicken Sie auf der Anmeldeseite auf <strong>„Password vergessen?“</strong> und
+                geben Sie Ihre E-Mail-Adresse <code>ergo.pundr@gmail.com</code> ein, um das Passwort
+                abzurufen bzw. neu festzulegen.
+              </p>
+            </div>
+
+            <div class="action-card__footer">
+              <a class="btn btn--primary" href="https://bkoch.uber.space/pundr/admin/" target="_blank" rel="noopener noreferrer">
+                Admin-Bereich öffnen <span aria-hidden="true">↗</span>
+              </a>
+              <p class="xs muted url-hint">https://bkoch.uber.space/pundr/admin/</p>
+            </div>
+          </article>
         </div>
-        <div class="draft__text">
-          <p>Bei diesem Entwurf stand zunächst die visuelle Gestaltung im Vordergrund. Ziel war es, einen konkreten ersten Eindruck zu vermitteln, wie Farben, Typografie und Flächen im fertigen Auftritt wirken könnten.</p>
-        </div>
-        <div class="previews">
-          <figure>
-            <button class="preview-btn" type="button" data-src="assets-overview/entwurf-1-desktop-scroll.jpg" data-mode="desktop" data-caption="Entwurf 1 – Ganzseitige Desktop-Ansicht">
-              <img src="assets-overview/entwurf-1-desktop.jpg" alt="Desktop-Vorschau von Entwurf 1" loading="lazy">
-            </button>
-            <figcaption>Desktop-Ansicht (Klick zum Vergrößern)</figcaption>
-          </figure>
-          <figure class="preview-mobile">
-            <button class="preview-btn" type="button" data-src="assets-overview/entwurf-1-mobile-scroll.jpg" data-mode="mobile" data-caption="Entwurf 1 – Ganzseitige Mobile-Ansicht">
-              <img src="assets-overview/entwurf-1-mobile.jpg" alt="Mobile-Vorschau von Entwurf 1" loading="lazy">
-            </button>
-            <figcaption>Mobile-Ansicht (Klick zum Vergrößern)</figcaption>
-          </figure>
-        </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Ganzseitige Vorschau">
-    <div class="lightbox__panel">
-      <div class="lightbox__bar">
-        <p class="lightbox__caption"></p>
-        <div class="lightbox__controls">
-          <button class="lightbox__btn" id="lightbox-zoom" type="button">Originalgröße</button>
-          <button class="lightbox__btn lightbox__close" type="button" aria-label="Vorschau schließen">×</button>
-        </div>
-      </div>
-      <div class="lightbox__viewport">
-        <img class="lightbox__img" src="" alt="">
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="small">
+        Design-Vorschau für die <strong>Praxis für Ergotherapie Promny &amp; Reichenbach</strong>
+      </p>
+      <div class="cluster">
+        <a href="https://bkoch.uber.space/pundr/" target="_blank" rel="noopener noreferrer">Demo-Website ↗</a>
+        <a href="https://bkoch.uber.space/pundr/admin/" target="_blank" rel="noopener noreferrer">Admin-Bereich ↗</a>
+        <a href="#oben">Nach oben ↑</a>
       </div>
     </div>
-  </div>
+  </footer>
 
-  <script>
-    const lightbox = document.getElementById("lightbox");
-    const viewport = lightbox.querySelector(".lightbox__viewport");
-    const lightboxImg = lightbox.querySelector(".lightbox__img");
-    const lightboxCaption = lightbox.querySelector(".lightbox__caption");
-    const zoomBtn = document.getElementById("lightbox-zoom");
-    const closeBtn = lightbox.querySelector(".lightbox__close");
+  <!-- Lightbox Dialog -->
+  <dialog class="lightbox" id="preview-lightbox" aria-label="Vergrößerte Bildschirmansicht">
+    <div class="lightbox__inner">
+      <div class="lightbox__bar">
+        <p class="lightbox__caption" data-lightbox-caption-el></p>
+        <button class="lightbox__close" type="button" data-lightbox-close aria-label="Schließen">Schließen ✕</button>
+      </div>
+      <div class="lightbox__media">
+        <img src="" alt="" data-lightbox-img>
+      </div>
+    </div>
+  </dialog>
 
-    function setZoom(zoomed) {
-      lightbox.classList.toggle("is-zoomed", zoomed);
-      zoomBtn.textContent = zoomed ? "Einpassen" : "Originalgröße";
-    }
-
-    function openLightbox(src, caption, mode) {
-      setZoom(false);
-      lightbox.dataset.mode = mode || "desktop";
-      lightboxImg.src = src;
-      lightboxImg.alt = caption;
-      lightboxCaption.textContent = caption;
-      viewport.scrollTop = 0;
-      viewport.scrollLeft = 0;
-      lightbox.classList.add("is-open");
-      document.body.style.overflow = "hidden";
-      closeBtn.focus();
-    }
-
-    function closeLightbox() {
-      lightbox.classList.remove("is-open");
-      setZoom(false);
-      lightboxImg.src = "";
-      document.body.style.overflow = "";
-    }
-
-    document.querySelectorAll(".preview-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        openLightbox(btn.dataset.src, btn.dataset.caption, btn.dataset.mode);
-      });
-    });
-
-    zoomBtn.addEventListener("click", () => {
-      setZoom(!lightbox.classList.contains("is-zoomed"));
-    });
-
-    lightboxImg.addEventListener("click", () => {
-      setZoom(!lightbox.classList.contains("is-zoomed"));
-    });
-
-    closeBtn.addEventListener("click", closeLightbox);
-
-    lightbox.addEventListener("click", (event) => {
-      if (event.target === lightbox) {
-        closeLightbox();
-      }
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && lightbox.classList.contains("is-open")) {
-        closeLightbox();
-      }
-    });
-  </script>
+  <script src="./app.js" defer></script>
 </body>
 </html>
